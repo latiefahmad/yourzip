@@ -22,8 +22,8 @@ pkgbase = yourzip-bin
 	conflicts = yourzip
 	options = !strip
 	options = !debug
-	source_x86_64 = yourzip-bin-1.0.0-x86_64-linux.tar.gz::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-x86_64-linux.tar.gz
-	source_x86_64 = yourzip-bin-1.0.0-amd64.deb::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip_amd64.deb
+	source_x86_64 = yourzip-bin-1.0.0-x86_64-linux.tar.gz::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-x86_64-linux.tar.gz
+	source_x86_64 = yourzip-bin-1.0.0-amd64.deb::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip_amd64.deb
 	sha256sums_x86_64 = 4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140
 	sha256sums_x86_64 = 0f8dc8e02b35d35ecadbee0d88b4a8d710a05a721fde77094b37196132b63860
 

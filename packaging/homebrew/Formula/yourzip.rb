@@ -12,22 +12,22 @@ class Yourzip < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-aarch64-macos.tar.gz"
+      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-aarch64-macos.tar.gz"
       sha256 "f855d25be52850e3a7ab72a68cf4252f7702b4b79ea5d1b67f4a7fea7d81e927"
     end
     on_intel do
-      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-x86_64-macos.tar.gz"
+      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-x86_64-macos.tar.gz"
       sha256 "a9bc222bb166c62dea910914d4552e71214e0f63b273f6c13b61867bdfae8433"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-aarch64-linux.tar.gz"
+      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-aarch64-linux.tar.gz"
       sha256 "aaea8e37f475dfa51569a38c759ef934a29b7511939618d370963b8304748a5e"
     end
     on_intel do
-      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-x86_64-linux.tar.gz"
+      url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-x86_64-linux.tar.gz"
       sha256 "4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140"
     end
   end

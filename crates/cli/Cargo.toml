@@ -35,37 +35,37 @@ rar = ["yourzip-core/rar"]
 # instead of compiling, RAR support included. Each target names its file on
 # the GitHub release and where the program sits inside it.
 [package.metadata.binstall.overrides.x86_64-unknown-linux-gnu]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-x86_64-linux.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-x86_64-linux.tar.gz"
 bin-dir = "yourzip-x86_64-linux/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.x86_64-unknown-linux-musl]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-x86_64-linux.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-x86_64-linux.tar.gz"
 bin-dir = "yourzip-x86_64-linux/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.aarch64-unknown-linux-gnu]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-aarch64-linux.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-aarch64-linux.tar.gz"
 bin-dir = "yourzip-aarch64-linux/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.aarch64-unknown-linux-musl]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-aarch64-linux.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-aarch64-linux.tar.gz"
 bin-dir = "yourzip-aarch64-linux/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.x86_64-apple-darwin]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-x86_64-macos.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-x86_64-macos.tar.gz"
 bin-dir = "yourzip-x86_64-macos/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.aarch64-apple-darwin]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-aarch64-macos.tar.gz"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-aarch64-macos.tar.gz"
 bin-dir = "yourzip-aarch64-macos/{ bin }"
 pkg-fmt = "tgz"
 
 [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
-pkg-url = "{ repo }/releases/download/yourzip-v.{ version }/yourzip-x86_64-windows.zip"
+pkg-url = "{ repo }/releases/download/yourzip-v{ version }/yourzip-x86_64-windows.zip"
 bin-dir = "{ bin }{ binary-ext }"
 pkg-fmt = "zip"
 

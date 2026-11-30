@@ -8,7 +8,7 @@ cask "yourzip" do
   sha256 arm:   "6bed66c4042ed49d307689acf0f538293c539d73774029516e5f9d09792b3606",
          intel: "5041ef66a573f60d3018f9f2273b25074c251cc0ecd21f40f3c359e91e4ac715"
 
-  url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.#{version}/YourZip-#{arch}.dmg"
+  url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v#{version}/YourZip-#{arch}.dmg"
   name "YourZip"
   desc "Extract huge archives in place, needing free space only for the contents"
   homepage "https://yourzip.dev/"

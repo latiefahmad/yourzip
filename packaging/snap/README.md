@@ -118,7 +118,7 @@ alias each need the forum request above.
 `update-manifests.py` sets `version` and `source-tag`:
 
 ```sh
-python3 packaging/update-manifests.py yourzip-v.<version>
+python3 packaging/update-manifests.py yourzip-v<version>
 git diff packaging/snap
 ```
 

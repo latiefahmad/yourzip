@@ -99,7 +99,7 @@
 <p>A checksum shows that the file was not changed after it was published. Build provenance also shows where it came from: every release file carries a signed attestation that it was built by the release workflow in <a href="https://github.com/latiefahmad/yourzip">github.com/latiefahmad/yourzip</a>, from the commit of that release tag. With the <a href="https://cli.github.com">GitHub CLI</a> installed and signed in:</p>
 <pre><code>gh attestation verify YourZip-x64-setup.exe --repo latiefahmad/yourzip</code></pre>
 <p>It exits with success when the file matches an attestation from that repository, and fails with an error for any file that was changed or built anywhere else. Use the name of the file you downloaded. To also check that it was built by the release workflow from the tag of its version, add the workflow and the tag:</p>
-<pre><code>gh attestation verify YourZip-x64-setup.exe --repo latiefahmad/yourzip --signer-workflow latiefahmad/yourzip/.github/workflows/release.yml --source-ref refs/tags/yourzip-v.1.0.0</code></pre>
+<pre><code>gh attestation verify YourZip-x64-setup.exe --repo latiefahmad/yourzip --signer-workflow latiefahmad/yourzip/.github/workflows/release.yml --source-ref refs/tags/yourzip-v1.0.0</code></pre>
 
 <h3>3. Build it from source</h3>
 <p>With <a href="https://rustup.rs">Rust</a> installed, clone the repository and build the command-line tool from the source of the release:</p>

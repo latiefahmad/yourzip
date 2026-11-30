@@ -11,7 +11,7 @@
 #
 # Environment:
 #   YOURZIP_INSTALL_DIR   where the program goes (default ~/.local/bin)
-#   YOURZIP_VERSION       a release tag like yourzip-v.1.0.0 (default: the latest)
+#   YOURZIP_VERSION       a release tag like yourzip-v1.0.0 (default: the latest)
 
 set -eu
 

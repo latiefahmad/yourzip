@@ -80,8 +80,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/latiefahmad/yourzip.git
-        tag: yourzip-v.1.0.0
-        # Fill in the tag's commit with `git rev-list -n 1 yourzip-v.1.0.0`
+        tag: yourzip-v1.0.0
+        # Fill in the tag's commit with `git rev-list -n 1 yourzip-v1.0.0`
         # before submitting: Flathub wants both, and refuses a pair that does
         # not match.
         x-checker-data:

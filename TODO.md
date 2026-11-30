@@ -15,7 +15,7 @@ Ticked when it is merged and tested, not when it is started.
 - [x] `yourzip restore`: turn a half-extracted archive back into a normal ZIP, 7z or tar any tool can open (tested with `unzip`, `7z` and GNU `tar`, including interrupted restores)
 - [ ] Decide whether `--verify-first` becomes the default
 - [x] Release workflow: static binaries for Windows x64, macOS arm64 and x64, Linux x64 and arm64, smoke tested, with SHA-256 checksums (dry run passed on all five)
-- [ ] First release: `yourzip-v.1.0.0` on GitHub Releases, with checksums and the one-line installer tested against it
+- [ ] First release: `yourzip-v1.0.0` on GitHub Releases, with checksums and the one-line installer tested against it
 - [x] One-line install: `install.sh` for Linux and macOS (tested locally, including a tampered checksum and uninstall), `install.ps1` for Windows
 - [ ] Test `install.ps1` on a real Windows machine against a published release
 - [x] Archive over 4 GB with 64-bit offsets, including a crash and resume past 4 GiB (sparse test archive)

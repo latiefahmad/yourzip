@@ -156,7 +156,7 @@ change for it beyond the new checksum of the signed setup.
 release notes URLs and the checksum here, along with the other manifests:
 
 ```sh
-python3 packaging/update-manifests.py yourzip-v.<version>
+python3 packaging/update-manifests.py yourzip-v<version>
 git diff packaging/chocolatey
 ```
 

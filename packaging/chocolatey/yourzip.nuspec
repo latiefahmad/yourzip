@@ -10,7 +10,7 @@
     <title>YourZip</title>
     <authors>Latief Ahmad</authors>
     <projectUrl>https://yourzip.dev</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/latiefahmad/yourzip@yourzip-v.1.0.0/assets/icon/png/yourzip-256.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/latiefahmad/yourzip@yourzip-v1.0.0/assets/icon/png/yourzip-256.png</iconUrl>
     <copyright>Copyright (c) 2026 Yash Bavadiya and Latief Ahmad</copyright>
     <licenseUrl>https://github.com/latiefahmad/yourzip#license</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
@@ -41,7 +41,7 @@ Open a new terminal after installing for `yourzip` to be on PATH, or run `refres
 
 RAR archives are decoded by UnRAR, under its own license: https://github.com/latiefahmad/yourzip/blob/main/LICENSE-UNRAR
 ]]></description>
-    <releaseNotes>https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v.1.0.0</releaseNotes>
+    <releaseNotes>https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v1.0.0</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />

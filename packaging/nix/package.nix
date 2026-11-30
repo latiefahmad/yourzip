@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "latiefahmad";
     repo = "yourzip";
-    tag = "yourzip-v.${finalAttrs.version}";
+    tag = "yourzip-v${finalAttrs.version}";
     hash = lib.fakeHash;
   };
 
@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Extract huge archives in place, needing free space only for the contents";
     homepage = "https://yourzip.dev";
-    changelog = "https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v.${finalAttrs.version}";
+    changelog = "https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v${finalAttrs.version}";
     license =
       with lib.licenses;
       OR [

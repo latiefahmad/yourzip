@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rewrites the package manager manifests in packaging/ for a new release.
 
-    python3 packaging/update-manifests.py yourzip-v.1.0.0
-    python3 packaging/update-manifests.py yourzip-v.1.0.0 --sha256-dir dist
+    python3 packaging/update-manifests.py yourzip-v1.0.0
+    python3 packaging/update-manifests.py yourzip-v1.0.0 --sha256-dir dist
 
 It changes the AUR PKGBUILDs and .SRCINFO files, the winget manifests (and
 renames their version folder), the Homebrew formulae and cask, the Scoop
@@ -36,8 +36,8 @@ import urllib.request
 from pathlib import Path
 
 REPO = "latiefahmad/yourzip"
-# Release tags look like yourzip-v.1.0.0; the version inside is 1.0.0.
-TAG_PREFIX = "yourzip-v."
+# Release tags look like yourzip-v1.0.0; the version inside is 1.0.0.
+TAG_PREFIX = "yourzip-v"
 PACKAGING = Path(__file__).resolve().parent
 
 # Every release download a manifest points at.
@@ -140,7 +140,7 @@ def rewrite(text: str, path: Path, old: str, new: str, swap: dict[str, str]) -> 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("tag", help="the release tag, such as yourzip-v.1.0.0")
+    parser.add_argument("tag", help="the release tag, such as yourzip-v1.0.0")
     parser.add_argument("--sha256-dir", type=Path, help="folder holding the new release's .sha256 files")
     parser.add_argument("--date", help="winget ReleaseDate, YYYY-MM-DD (default: the release's publish date)")
     args = parser.parse_args()
@@ -148,7 +148,7 @@ def main() -> None:
     new = args.tag.removeprefix("yourzip-")
     new = new.removeprefix("v.") if new.startswith("v.") else new.removeprefix("v")
     if not VERSION.match(new):
-        sys.exit(f"update-manifests: {args.tag} is not a version tag like yourzip-v.1.0.0")
+        sys.exit(f"update-manifests: {args.tag} is not a version tag like yourzip-v1.0.0")
     old = json.loads(SCOOP.read_text())["version"]
     if args.date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
         sys.exit(f"update-manifests: --date {args.date} is not YYYY-MM-DD")

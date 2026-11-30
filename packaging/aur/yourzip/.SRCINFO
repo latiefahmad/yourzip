@@ -21,7 +21,7 @@ pkgbase = yourzip
 	optdepends = libglvnd: OpenGL drawing in the desktop app
 	conflicts = yourzip-bin
 	options = !lto
-	source = yourzip-1.0.0.tar.gz::https://github.com/latiefahmad/yourzip/archive/refs/tags/yourzip-v.1.0.0.tar.gz
+	source = yourzip-1.0.0.tar.gz::https://github.com/latiefahmad/yourzip/archive/refs/tags/yourzip-v1.0.0.tar.gz
 	sha256sums = 96b4d022bef02cf026cc8d7b43ab959eec80a54bd90fd6cc3d1ae7bb067462b3
 
 pkgname = yourzip

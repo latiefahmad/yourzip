@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the release file table in verify.html from a GitHub release.
 
-    python3 site/update-verify.py yourzip-v.1.0.0
+    python3 site/update-verify.py yourzip-v1.0.0
 
 Needs the GitHub CLI (`gh`), signed in. Downloads the release's `.sha256`
 files, checks each one against the SHA-256 GitHub computed for the uploaded
@@ -99,7 +99,7 @@ def render(tag, repo, release, sums):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("tag", help="release tag, such as yourzip-v.1.0.0")
+    parser.add_argument("tag", help="release tag, such as yourzip-v1.0.0")
     parser.add_argument("--repo", default="latiefahmad/yourzip")
     args = parser.parse_args()
 

@@ -87,7 +87,7 @@ the lockfile of the tag the manifest builds:
 ```sh
 git clone https://github.com/flatpak/flatpak-builder-tools
 python3 -m venv /tmp/fcg && /tmp/fcg/bin/pip install aiohttp tomlkit
-git -C /path/to/yourzip show yourzip-v.1.0.0:Cargo.lock > /tmp/Cargo.lock
+git -C /path/to/yourzip show yourzip-v1.0.0:Cargo.lock > /tmp/Cargo.lock
 /tmp/fcg/bin/python flatpak-builder-tools/cargo/flatpak-cargo-generator.py \
     /tmp/Cargo.lock -o packaging/flatpak/cargo-sources.json
 ```
@@ -172,7 +172,7 @@ In the `flathub/io.github.latiefahmad.yourzip` repository (and here, to keep
 the two the same):
 
 1. In the manifest, set `tag` to the new tag and `commit` to its commit
-   (`git rev-list -n 1 yourzip-v.1.0.0`). flatpak-builder refuses a tag and commit
+   (`git rev-list -n 1 yourzip-v1.0.0`). flatpak-builder refuses a tag and commit
    that don't match.
 2. Regenerate `cargo-sources.json` from the new tag's `Cargo.lock`, as above.
 3. Add a `<release version="<version>" date="YYYY-MM-DD">` at the top of

@@ -1,6 +1,6 @@
 name: release
 
-# Pushing a tag like yourzip-v.1.0.0 builds every download and publishes them
+# Pushing a tag like yourzip-v1.0.0 builds every download and publishes them
 # as a GitHub release. install.sh, install.ps1 and the website link to the
 # latest one, so file names never change between versions.
 #
@@ -492,8 +492,8 @@ jobs:
           TAG: ${{ github.ref_name }}
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
-          # The tag is yourzip-v.1.0.0, so the files and the title carry the
-          # bare version. A tag without the dot after the v works too.
+          # The tag is yourzip-v1.0.0, so the files and the title carry the
+          # bare version.
           VERSION="${TAG#yourzip-}"
           VERSION="${VERSION#v.}"
           VERSION="${VERSION#v}"

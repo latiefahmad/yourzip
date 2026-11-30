@@ -25,9 +25,9 @@ conflicts=('yourzip-bin')
 # GCC's linker plugin can read, and the Rust link fails with undefined ZSTD_
 # symbols. The release profile already does its own thin LTO.
 options=('!lto')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/latiefahmad/yourzip/archive/refs/tags/yourzip-v.$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/latiefahmad/yourzip/archive/refs/tags/yourzip-v$pkgver.tar.gz")
 # TODO: this sum belongs to the previous project's source tarball. Replace it
-# with the output of `updpkgsums` on the yourzip-v.1.0.0 tag, then regenerate
+# with the output of `updpkgsums` on the yourzip-v1.0.0 tag, then regenerate
 # .SRCINFO, before pushing to the AUR.
 sha256sums=('96b4d022bef02cf026cc8d7b43ab959eec80a54bd90fd6cc3d1ae7bb067462b3')
 

@@ -83,7 +83,7 @@ parts:
   yourzip:
     plugin: rust
     source: https://github.com/latiefahmad/yourzip.git
-    source-tag: yourzip-v.1.0.0
+    source-tag: yourzip-v1.0.0
     source-depth: 1
     # rust-toolchain.toml in the source pins the compiler the release
     # builds use, and the plugin installs that version through rustup.

@@ -30,13 +30,13 @@ provides=("yourzip=$pkgver")
 conflicts=('yourzip')
 # Upstream already strips both binaries.
 options=('!strip' '!debug')
-_release="https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.$pkgver"
+_release="https://github.com/latiefahmad/yourzip/releases/download/yourzip-v$pkgver"
 # The release file names carry no version, so they are renamed here to keep
 # the download cache from mixing versions up.
 source_x86_64=("$pkgname-$pkgver-x86_64-linux.tar.gz::$_release/yourzip-x86_64-linux.tar.gz"
                "$pkgname-$pkgver-amd64.deb::$_release/yourzip_amd64.deb")
 # TODO: these sums belong to the previous project. Replace them with the
-# values published next to the files on the yourzip-v.1.0.0 release page,
+# values published next to the files on the yourzip-v1.0.0 release page,
 # then regenerate .SRCINFO, before pushing to the AUR.
 sha256sums_x86_64=('4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140'
                    '0f8dc8e02b35d35ecadbee0d88b4a8d710a05a721fde77094b37196132b63860')

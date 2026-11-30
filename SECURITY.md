@@ -32,7 +32,7 @@ Findings from automated scanners are accepted only when they have been confirmed
 The release files are not code-signed yet, so Windows SmartScreen, macOS Gatekeeper and a few antivirus engines that score unknown programs can warn about them. To check that a file is genuine:
 
 - **Checksum:** every release file has a `.sha256` file next to it. Compare with `Get-FileHash <file>` in PowerShell, `sha256sum -c <file>.sha256` on Linux or `shasum -a 256 -c <file>.sha256` on macOS.
-- **Build provenance:** every release file has a signed attestation that it was built by this repository's release workflow from the release tag. Check it with `gh attestation verify <file> --repo latiefahmad/yourzip`, and add `--signer-workflow latiefahmad/yourzip/.github/workflows/release.yml --source-ref refs/tags/yourzip-v.<version>` to also require that workflow and that tag.
+- **Build provenance:** every release file has a signed attestation that it was built by this repository's release workflow from the release tag. Check it with `gh attestation verify <file> --repo latiefahmad/yourzip`, and add `--signer-workflow latiefahmad/yourzip/.github/workflows/release.yml --source-ref refs/tags/yourzip-v<version>` to also require that workflow and that tag.
 - **No networking in the programs:** before a release is published, its Windows and macOS programs are checked to import no networking library or socket function ([no-network.py](.github/scripts/no-network.py)).
 - **From source:** `cargo install --path crates/cli` builds the command-line tool from a checkout; once the crates are published, `cargo install yourzip` does the same from crates.io.
 
