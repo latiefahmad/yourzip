@@ -26,7 +26,7 @@ FileExtensions:
 - tar
 - tgz
 - zip
-ReleaseDate: 2026-11-28
+ReleaseDate: 2026-11-30
 # Inno Setup writes the uninstall entry under the AppId plus "_is1".
 AppsAndFeaturesEntries:
 - DisplayName: YourZip
