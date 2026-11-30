@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  YourZip-x64.msi, built with WiX 5 from the same folder as the setup: the
+  files of the CLI release zip plus yourzip-gui.exe (see build-msi.ps1).
+
+    wix build -arch x64 -d Payload=C:\path\to\payload -d Version=1.0.0 -o dist\YourZip-x64.msi packaging\windows\yourzip.wxs
+
+  It installs what yourzip.iss installs, to the same folder, for the
+  current user only and without administrator rights. The two are separate
+  products to Windows, so each refuses to install over the other.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?ifndef Version?>
+    <?error Pass the version: -d Version=1.0.0?>
+  <?endif?>
+  <?ifndef Payload?>
+    <?define Payload = $(sys.SOURCEFILEDIR)..\..\dist\payload?>
+  <?endif?>
+
+  <!-- Never change the UpgradeCode: a new version finds and replaces the
+       installed one by it. -->
+  <Package
+      Name="YourZip"
+      Manufacturer="latiefahmad"
+      Version="$(var.Version)"
+      UpgradeCode="A9ACCA64-C33D-469E-BEA7-E5326E669132"
+      Scope="perUser"
+      Language="1033">
+    <SummaryInformation Description="YourZip installer" Manufacturer="latiefahmad" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of YourZip is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="yourzip.ico" SourceFile="$(sys.SOURCEFILEDIR)..\..\assets\icon\yourzip.ico" />
+    <Property Id="ARPPRODUCTICON" Value="yourzip.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://yourzip.dev" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/latiefahmad/yourzip" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/latiefahmad/yourzip/releases" />
+    <Property Id="ARPCOMMENTS" Value="Extract huge archives in place" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <!-- The setup's uninstall entry: its AppId plus "_is1". -->
+    <Property Id="YOURZIPSETUP">
+      <RegistrySearch Id="YourZipSetup" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\io.github.latiefahmad.yourzip_is1" Name="DisplayName" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR NOT YOURZIPSETUP" Message="YourZip is already installed by YourZip-x64-setup.exe. Uninstall it under Settings, Apps, then run this installer again." />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="YourZip" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="PersonalFolder" />
+
+    <!-- One component: everything goes in and comes out together. Files in a
+         user's profile can't be a component's key path, so a registry value
+         is. -->
+    <Component Id="YourZip" Directory="INSTALLFOLDER" Guid="CFACE143-7930-455E-A60A-4C51F01DCFEF">
+      <File Id="YourZipGui" Source="$(var.Payload)\yourzip-gui.exe" KeyPath="no" />
+      <File Id="YourZipCli" Source="$(var.Payload)\yourzip.exe" KeyPath="no" />
+      <!-- The short name for the CLI. A copy, since Windows has no symlinks
+           without developer mode. -->
+      <File Id="Yz" Source="$(var.Payload)\yourzip.exe" Name="yz.exe" KeyPath="no" />
+      <File Id="Completion" Source="$(var.Payload)\yourzip-completion.ps1" KeyPath="no" />
+      <File Id="Readme" Source="$(var.Payload)\README.md" KeyPath="no" />
+      <File Id="LicenseMit" Source="$(var.Payload)\LICENSE-MIT.txt" KeyPath="no" />
+      <File Id="LicenseApache" Source="$(var.Payload)\LICENSE-APACHE.txt" KeyPath="no" />
+      <File Id="LicenseUnrar" Source="$(var.Payload)\LICENSE-UNRAR.txt" KeyPath="no" />
+      <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+      <!-- Only removed when empty, which it rarely is. -->
+      <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDir" On="uninstall" />
+
+      <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="YourZip" Target="[#YourZipGui]" WorkingDirectory="PersonalFolder" Description="Extract huge archives in place" />
+
+      <!-- [ProgramsDir] ends in a backslash; the folder on PATH doesn't, as
+           with the setup and install.ps1. -->
+      <Environment Id="UserPath" Name="Path" Value="[ProgramsDir]YourZip" Part="last" Action="set" System="no" Permanent="no" />
+
+      <!-- "Open with" for each archive type, without taking over the default
+           app. The same keys as yourzip.iss. -->
+      <RegistryKey Root="HKCU" Key="Software\Classes\YourZip.Archive" ForceDeleteOnUninstall="yes">
+        <RegistryValue Type="string" Value="Archive" />
+        <RegistryValue Key="DefaultIcon" Type="string" Value="&quot;[#YourZipGui]&quot;,0" />
+        <RegistryValue Key="shell\open\command" Type="string" Value="&quot;[#YourZipGui]&quot; &quot;%1&quot;" KeyPath="yes" />
+      </RegistryKey>
+      <RegistryKey Root="HKCU" Key="Software\Classes\Applications\yourzip-gui.exe" ForceDeleteOnUninstall="yes">
+        <RegistryValue Name="FriendlyAppName" Type="string" Value="YourZip" />
+      </RegistryKey>
+      <RegistryValue Root="HKCU" Key="Software\Classes\.zip\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.7z\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.tar\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.tgz\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.gz\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.tbz2\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.tbz\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.bz2\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.txz\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.xz\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.001\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.rar\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+      <RegistryValue Root="HKCU" Key="Software\Classes\.r00\OpenWithProgids" Name="YourZip.Archive" Type="string" Value="" />
+    </Component>
+
+    <!-- The right-click menu is written by the app itself, as the setup does,
+         so the installer and the app's settings switch agree. Each action
+         has a rollback twin that undoes it if the install fails later on. -->
+    <CustomAction Id="RegisterShell" FileRef="YourZipGui" ExeCommand="--register-shell" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="RegisterShellRollback" FileRef="YourZipGui" ExeCommand="--unregister-shell" Execute="rollback" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="UnregisterShell" FileRef="YourZipGui" ExeCommand="--unregister-shell" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="UnregisterShellRollback" FileRef="YourZipGui" ExeCommand="--register-shell" Execute="rollback" Impersonate="yes" Return="ignore" />
+    <InstallExecuteSequence>
+      <Custom Action="RegisterShellRollback" After="InstallFiles" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RegisterShell" After="RegisterShellRollback" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="UnregisterShellRollback" Before="UnregisterShell" Condition="REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="UnregisterShell" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

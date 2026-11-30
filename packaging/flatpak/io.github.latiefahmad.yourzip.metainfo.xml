@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for the Flatpak. It differs from the shared copy in
+     packaging/linux in two ways: this build has no RAR support, and it
+     carries the screenshots and releases Flathub requires. Add a <release>
+     for each new version, newest first (README.md in this folder). -->
+<component type="desktop-application">
+  <id>io.github.latiefahmad.yourzip</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+
+  <name>YourZip</name>
+  <summary>Extract huge archives in place</summary>
+  <developer id="io.github.latiefahmad">
+    <name>Latief Ahmad</name>
+  </developer>
+
+  <description>
+    <p>
+      A 180 GB archive that unpacks to 200 GB normally needs 380 GB of free
+      disk, because the archive and everything extracted from it have to exist
+      at the same time. YourZip needs a little over 200 GB: it extracts the
+      archive from the end and cuts each finished part off the archive as it
+      goes, so the space the archive gives back is reused for the next files.
+    </p>
+    <ul>
+      <li>Checks that the extraction fits before it changes anything</li>
+      <li>Keeps a margin of free space the whole way through</li>
+      <li>Can be stopped or crash at any moment and continues where it left off</li>
+      <li>Reads ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz and split archives</li>
+    </ul>
+    <p>
+      The archive is gone when the extraction finishes, unless you choose to
+      keep it. For an archive that cannot be downloaded again, YourZip can
+      verify every file first.
+    </p>
+    <p>
+      This build does not read RAR archives: the RAR decoder, UnRAR, is not
+      free software. RAR archives are refused before anything is changed.
+    </p>
+    <p>
+      The yourzip command line tool is included and runs with
+      flatpak run --command=yourzip io.github.latiefahmad.yourzip.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.latiefahmad.yourzip.desktop</launchable>
+
+  <url type="homepage">https://yourzip.dev</url>
+  <url type="bugtracker">https://github.com/latiefahmad/yourzip/issues</url>
+  <url type="vcs-browser">https://github.com/latiefahmad/yourzip</url>
+  <url type="contribute">https://github.com/latiefahmad/yourzip/blob/main/CONTRIBUTING.md</url>
+  <url type="donation">https://buymeacoffee.com/latiefahmad</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>An archive with the disk space it needs, before extracting</caption>
+      <image type="source" width="980" height="660">https://yourzip.dev/img/app-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same window in the dark style</caption>
+      <image type="source" width="980" height="660">https://yourzip.dev/img/app-dark.png</image>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>Utility</category>
+    <category>Archiving</category>
+    <category>Compression</category>
+  </categories>
+  <keywords>
+    <keyword>zip</keyword>
+    <keyword>7z</keyword>
+    <keyword>tar</keyword>
+    <keyword>unzip</keyword>
+    <keyword>extract</keyword>
+    <keyword>archive</keyword>
+  </keywords>
+
+  <provides>
+    <binary>yourzip</binary>
+    <binary>yourzip-gui</binary>
+    <mediatype>application/zip</mediatype>
+    <mediatype>application/x-7z-compressed</mediatype>
+    <mediatype>application/x-tar</mediatype>
+    <mediatype>application/x-compressed-tar</mediatype>
+    <mediatype>application/x-bzip2-compressed-tar</mediatype>
+    <mediatype>application/x-bzip-compressed-tar</mediatype>
+    <mediatype>application/x-xz-compressed-tar</mediatype>
+  </provides>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#3d2b7a</color>
+    <color type="primary" scheme_preference="dark">#4fe3b0</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-11-29">
+      <description>
+        <ul>
+          <li>Extracts ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz and split archives in place, freeing space as it goes</li>
+          <li>Checks that the extraction fits before it changes anything</li>
+          <li>Can be stopped or crash at any moment and continues where it left off</li>
+          <li>Keeps files already in the destination instead of overwriting them</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

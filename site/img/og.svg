@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <title>YourZip</title>
+  <!-- The Open Graph card. Rendered to og.png with resvg; see README.md. -->
+  <defs>
+    <linearGradient id="ogbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1e5e"/>
+      <stop offset="0.55" stop-color="#1d1440"/>
+      <stop offset="1" stop-color="#150e30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fe3b0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4fe3b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d2b7a"/>
+      <stop offset="1" stop-color="#1d1440"/>
+    </linearGradient>
+    <mask id="ogslot">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="248" y="418" width="16" height="42" rx="8" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogbg)"/>
+  <circle cx="200" cy="315" r="330" fill="url(#glow)"/>
+
+  <!-- The app icon, drawn inline so the card needs no external file. -->
+  <g transform="translate(96 175) scale(0.390625)">
+    <rect width="512" height="512" rx="118" fill="url(#iconbg)"/>
+    <path fill="#f7f1e1" d="M96 84h82l78 110 78-110h82L294 246v104h-76V246z"/>
+    <g fill="#4fe3b0">
+      <rect x="196" y="236" width="34" height="28" rx="9"/>
+      <rect x="282" y="236" width="34" height="28" rx="9"/>
+      <rect x="196" y="282" width="34" height="28" rx="9"/>
+      <rect x="282" y="282" width="34" height="28" rx="9"/>
+      <rect x="196" y="328" width="34" height="28" rx="9"/>
+      <rect x="282" y="328" width="34" height="28" rx="9"/>
+    </g>
+    <g mask="url(#ogslot)" fill="#4fe3b0">
+      <rect x="180" y="356" width="152" height="54" rx="19"/>
+      <rect x="230" y="412" width="52" height="88" rx="26"/>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <text x="352" y="290" font-size="118" font-weight="700" fill="#f7f1e1" letter-spacing="-3">YourZip</text>
+    <text x="355" y="364" font-size="38" fill="#c9bcea">Extract huge archives without</text>
+    <text x="355" y="412" font-size="38" fill="#c9bcea">double the disk space.</text>
+    <rect x="355" y="460" width="64" height="6" rx="3" fill="#4fe3b0"/>
+    <text x="443" y="473" font-size="28" fill="#8f82b8" letter-spacing="1">yourzip.dev</text>
+  </g>
+</svg>

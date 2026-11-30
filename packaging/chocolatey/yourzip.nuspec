@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Chocolatey package: installs YourZip-x64-setup.exe from the GitHub
+     release, checked against its SHA-256. See README.md in this folder. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>yourzip</id>
+    <version>1.0.0</version>
+    <packageSourceUrl>https://github.com/latiefahmad/yourzip/tree/main/packaging/chocolatey</packageSourceUrl>
+    <owners>latiefahmad</owners>
+    <title>YourZip</title>
+    <authors>Latief Ahmad</authors>
+    <projectUrl>https://yourzip.dev</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/latiefahmad/yourzip@yourzip-v.1.0.0/assets/icon/png/yourzip-256.png</iconUrl>
+    <copyright>Copyright (c) 2026 Yash Bavadiya and Latief Ahmad</copyright>
+    <licenseUrl>https://github.com/latiefahmad/yourzip#license</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/latiefahmad/yourzip</projectSourceUrl>
+    <docsUrl>https://github.com/latiefahmad/yourzip#usage</docsUrl>
+    <bugTrackerUrl>https://github.com/latiefahmad/yourzip/issues</bugTrackerUrl>
+    <tags>yourzip zip 7z tar rar extract unzip archive split-archive disk-space foss cli</tags>
+    <summary>Extract huge archives in place, without needing room for both the archive and its contents.</summary>
+    <description><![CDATA[A 180 GB archive that unpacks to 200 GB normally needs 380 GB of free disk, because the archive and everything extracted from it have to exist at the same time. YourZip needs a little over 200 GB: it extracts the archive from the end and cuts each finished part off the archive as it goes, so the space the archive gives back is reused for the next files.
+
+## Features
+
+- Checks that the extraction fits before it changes anything
+- Keeps a margin of free space the whole way through
+- Can be stopped or crash at any moment and continues where it left off
+- Reads ZIP, 7z, tar, tar.gz, tar.xz, RAR and split archives
+- Can extract and keep the archive, like any other extractor
+
+The archive is gone when an in-place extraction finishes. For an archive that cannot be downloaded again, YourZip can verify every file first.
+
+## What this package installs
+
+This package runs `YourZip-x64-setup.exe` from the GitHub release. It installs the desktop app and the `yourzip` command (also as `yz`) for the user who runs Chocolatey, in `%LOCALAPPDATA%\Programs\YourZip`; the setup itself needs no administrator rights. It adds the folder to that user's PATH, a Start menu entry, YourZip under "Open with" for archive files, and the Explorer right-click menu.
+
+Because the setup installs per user, run Chocolatey from your own account (an elevated prompt of the same account is fine). Installed from another account, such as SYSTEM, YourZip goes into that account's profile.
+
+Open a new terminal after installing for `yourzip` to be on PATH, or run `refreshenv`.
+
+RAR archives are decoded by UnRAR, under its own license: https://github.com/latiefahmad/yourzip/blob/main/LICENSE-UNRAR
+]]></description>
+    <releaseNotes>https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v.1.0.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

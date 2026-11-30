@@ -1,0 +1,74 @@
+# Maintainer: Latief Ahmad <https://github.com/latiefahmad>
+
+# The prebuilt release. The CLI, man page, completions and licenses come from
+# the static musl tarball; the desktop app, its menu entry, icons and
+# AppStream metadata from the .deb, whose app is built on Ubuntu 22.04 and
+# runs on any glibc from 2.35 on. Both files are checked against the
+# .sha256 published next to them on the release page.
+
+pkgname=yourzip-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Extract huge archives in place, without needing room for both the archive and its contents'
+arch=('x86_64')
+url='https://yourzip.dev'
+# The release build includes UnRAR for RAR support, under its own license.
+license=('MIT OR Apache-2.0' 'LicenseRef-UnRAR')
+depends=('fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc')
+# The app opens its window through Wayland or X11 and draws with OpenGL or
+# on the CPU. It loads those libraries when it starts rather than linking
+# them, the same set the .deb recommends.
+optdepends=('libxkbcommon: keyboard input in the desktop app'
+            'wayland: desktop app on Wayland'
+            'libxkbcommon-x11: desktop app on X11'
+            'libx11: desktop app on X11'
+            'libxcursor: desktop app on X11'
+            'libxi: desktop app on X11'
+            'libxrandr: desktop app on X11'
+            'libglvnd: OpenGL drawing in the desktop app')
+provides=("yourzip=$pkgver")
+conflicts=('yourzip')
+# Upstream already strips both binaries.
+options=('!strip' '!debug')
+_release="https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.$pkgver"
+# The release file names carry no version, so they are renamed here to keep
+# the download cache from mixing versions up.
+source_x86_64=("$pkgname-$pkgver-x86_64-linux.tar.gz::$_release/yourzip-x86_64-linux.tar.gz"
+               "$pkgname-$pkgver-amd64.deb::$_release/yourzip_amd64.deb")
+# TODO: these sums belong to the previous project. Replace them with the
+# values published next to the files on the yourzip-v.1.0.0 release page,
+# then regenerate .SRCINFO, before pushing to the AUR.
+sha256sums_x86_64=('4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140'
+                   '0f8dc8e02b35d35ecadbee0d88b4a8d710a05a721fde77094b37196132b63860')
+
+prepare() {
+  # makepkg unpacks the .deb itself; this unpacks the files inside it.
+  mkdir -p deb
+  bsdtar -xf data.tar.xz -C deb
+}
+
+package() {
+  local cli="yourzip-$CARCH-linux"
+  local id=io.github.latiefahmad.yourzip
+
+  install -Dm755 "$cli/yourzip" "$pkgdir/usr/bin/yourzip"
+  ln -s yourzip "$pkgdir/usr/bin/yz"
+  install -Dm755 deb/usr/bin/yourzip-gui "$pkgdir/usr/bin/yourzip-gui"
+
+  install -Dm644 "$cli/man/yourzip.1" "$pkgdir/usr/share/man/man1/yourzip.1"
+  ln -s yourzip.1 "$pkgdir/usr/share/man/man1/yz.1"
+
+  install -Dm644 "$cli/completions/yourzip.bash" "$pkgdir/usr/share/bash-completion/completions/yourzip"
+  install -Dm644 "$cli/completions/_yourzip" "$pkgdir/usr/share/zsh/site-functions/_yourzip"
+  install -Dm644 "$cli/completions/yourzip.fish" "$pkgdir/usr/share/fish/vendor_completions.d/yourzip.fish"
+
+  install -Dm644 "deb/usr/share/applications/$id.desktop" -t "$pkgdir/usr/share/applications/"
+  install -Dm644 "deb/usr/share/metainfo/$id.metainfo.xml" -t "$pkgdir/usr/share/metainfo/"
+  local icon
+  for icon in deb/usr/share/icons/hicolor/*/apps/"$id".*; do
+    install -Dm644 "$icon" "$pkgdir/${icon#deb/}"
+  done
+
+  install -Dm644 "$cli/LICENSE-MIT" "$cli/LICENSE-APACHE" "$cli/LICENSE-UNRAR" \
+    -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

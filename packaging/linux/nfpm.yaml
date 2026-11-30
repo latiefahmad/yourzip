@@ -1,0 +1,176 @@
+# yourzip_amd64.deb and yourzip-x86_64.rpm, built by nfpm from a staging
+# folder the release workflow fills (see packaging/README.md):
+#
+#   dist/pkg/yourzip          the static CLI from the release tarball
+#   dist/pkg/yourzip-gui      the desktop app
+#   dist/pkg/yourzip.1.gz     `yourzip man | gzip -9n`
+#   dist/pkg/completions/      `yourzip completions bash|zsh|fish`
+#
+# Then, from the repository root:
+#
+#   YOURZIP_VERSION=1.0.0 nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/yourzip_amd64.deb
+#   YOURZIP_VERSION=1.0.0 nfpm package -f packaging/linux/nfpm.yaml -p rpm -t dist/yourzip-x86_64.rpm
+name: yourzip
+version: ${YOURZIP_VERSION}
+# Go's name for it; nfpm writes amd64 into the .deb and x86_64 into the .rpm.
+arch: amd64
+platform: linux
+section: utils
+priority: optional
+maintainer: Latief Ahmad <https://github.com/latiefahmad>
+# The first line is the one-line summary, which Debian wants without a period.
+description: |-
+  Extract huge archives in place
+  YourZip extracts an archive from the end and cuts each finished part off
+  the archive file as it goes, so it needs free space only for the files
+  inside, not for the files and the archive. It checks that the extraction
+  fits before changing anything and resumes after a crash. ZIP, 7z, tar,
+  tar.gz, tar.bz2, tar.xz, RAR and split archives. Includes the yourzip command (also as yz) and the
+  YourZip desktop app.
+vendor: YourZip
+homepage: https://github.com/latiefahmad/yourzip
+license: MIT OR Apache-2.0
+
+contents:
+  - src: dist/pkg/yourzip
+    dst: /usr/bin/yourzip
+    file_info:
+      mode: 0755
+  # The short name. A link rather than a copy, so the two never differ.
+  - src: yourzip
+    dst: /usr/bin/yz
+    type: symlink
+  - src: dist/pkg/yourzip-gui
+    dst: /usr/bin/yourzip-gui
+    file_info:
+      mode: 0755
+
+  - src: dist/pkg/yourzip.1.gz
+    dst: /usr/share/man/man1/yourzip.1.gz
+    file_info:
+      mode: 0644
+  - src: yourzip.1.gz
+    dst: /usr/share/man/man1/yz.1.gz
+    type: symlink
+
+  - src: dist/pkg/completions/yourzip.bash
+    dst: /usr/share/bash-completion/completions/yourzip
+    file_info:
+      mode: 0644
+  - src: dist/pkg/completions/yourzip.fish
+    dst: /usr/share/fish/vendor_completions.d/yourzip.fish
+    file_info:
+      mode: 0644
+  # zsh looks in a different folder on each family.
+  - src: dist/pkg/completions/_yourzip
+    dst: /usr/share/zsh/vendor-completions/_yourzip
+    packager: deb
+    file_info:
+      mode: 0644
+  - src: dist/pkg/completions/_yourzip
+    dst: /usr/share/zsh/site-functions/_yourzip
+    packager: rpm
+    file_info:
+      mode: 0644
+
+  - src: packaging/linux/io.github.latiefahmad.yourzip.desktop
+    dst: /usr/share/applications/io.github.latiefahmad.yourzip.desktop
+  - src: packaging/linux/io.github.latiefahmad.yourzip.metainfo.xml
+    dst: /usr/share/metainfo/io.github.latiefahmad.yourzip.metainfo.xml
+  # One by one, so the package owns its icons and not the hicolor folders,
+  # which belong to the icon theme.
+  - src: packaging/linux/icons/hicolor/16x16/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/16x16/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/24x24/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/24x24/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/32x32/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/32x32/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/48x48/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/48x48/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/64x64/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/64x64/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/128x128/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/128x128/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/256x256/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/256x256/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/512x512/apps/io.github.latiefahmad.yourzip.png
+    dst: /usr/share/icons/hicolor/512x512/apps/io.github.latiefahmad.yourzip.png
+  - src: packaging/linux/icons/hicolor/scalable/apps/io.github.latiefahmad.yourzip.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.latiefahmad.yourzip.svg
+
+  - src: LICENSE-MIT
+    dst: /usr/share/licenses/yourzip/LICENSE-MIT
+    packager: rpm
+  - src: LICENSE-APACHE
+    dst: /usr/share/licenses/yourzip/LICENSE-APACHE
+    packager: rpm
+  # The UnRAR source compiled into both programs is under its own license,
+  # which has to travel with them.
+  - src: LICENSE-UNRAR
+    dst: /usr/share/licenses/yourzip/LICENSE-UNRAR
+    packager: rpm
+  - src: packaging/linux/copyright
+    dst: /usr/share/doc/yourzip/copyright
+    packager: deb
+  - src: LICENSE-UNRAR
+    dst: /usr/share/doc/yourzip/LICENSE-UNRAR
+    packager: deb
+
+# No install scripts: dpkg and rpm run the icon cache, desktop database and
+# man-db updates themselves through file triggers. The right-click menu is
+# per user, so it's switched on from the app (`yourzip-gui
+# --register-shell`), never by a package running as root.
+
+# The CLI is static and needs nothing. The desktop app links the C library
+# and fontconfig; its window speaks Wayland or X11 and draws with OpenGL or
+# on the CPU, all loaded at runtime, so those are recommended rather than
+# required. If the app ever links another library, the container test in the
+# release workflow fails with "error while loading shared libraries" (check
+# with `readelf -d yourzip-gui | grep NEEDED`), and it moves up here.
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libgcc-s1
+      # UnRAR, the RAR decoder, is C++.
+      - libstdc++6
+      - libfontconfig1
+    recommends:
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libwayland-client0
+      - libwayland-egl1
+      - libegl1
+      - libgl1
+      - libx11-xcb1
+      - libxcursor1
+      - libxi6
+      - libxrandr2
+  # By library rather than package name, the way rpmbuild writes them, so
+  # the same .rpm resolves on Fedora and openSUSE, whose names differ.
+  rpm:
+    depends:
+      - libc.so.6(GLIBC_2.35)(64bit)
+      - libgcc_s.so.1()(64bit)
+      - libstdc++.so.6()(64bit)
+      - libfontconfig.so.1()(64bit)
+    recommends:
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libwayland-egl.so.1()(64bit)
+      - libEGL.so.1()(64bit)
+      - libGL.so.1()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libXcursor.so.1()(64bit)
+      - libXi.so.6()(64bit)
+      - libXrandr.so.2()(64bit)
+
+rpm:
+  summary: Extract huge archives in place
+  group: Applications/Archiving
+  compression: zstd
+
+# xz rather than zstd for the .deb: older dpkg can't read zstd.
+deb:
+  compression: xz

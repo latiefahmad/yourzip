@@ -1,0 +1,30 @@
+pkgbase = yourzip-bin
+	pkgdesc = Extract huge archives in place, without needing room for both the archive and its contents
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://yourzip.dev
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	license = LicenseRef-UnRAR
+	depends = fontconfig
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	optdepends = libxkbcommon: keyboard input in the desktop app
+	optdepends = wayland: desktop app on Wayland
+	optdepends = libxkbcommon-x11: desktop app on X11
+	optdepends = libx11: desktop app on X11
+	optdepends = libxcursor: desktop app on X11
+	optdepends = libxi: desktop app on X11
+	optdepends = libxrandr: desktop app on X11
+	optdepends = libglvnd: OpenGL drawing in the desktop app
+	provides = yourzip=1.0.0
+	conflicts = yourzip
+	options = !strip
+	options = !debug
+	source_x86_64 = yourzip-bin-1.0.0-x86_64-linux.tar.gz::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip-x86_64-linux.tar.gz
+	source_x86_64 = yourzip-bin-1.0.0-amd64.deb::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v.1.0.0/yourzip_amd64.deb
+	sha256sums_x86_64 = 4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140
+	sha256sums_x86_64 = 0f8dc8e02b35d35ecadbee0d88b4a8d710a05a721fde77094b37196132b63860
+
+pkgname = yourzip-bin

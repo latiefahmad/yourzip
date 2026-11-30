@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>YourZip</title>
+  <!-- Drawn on a 16 px grid, so 32, 48, 64 px and up render with every
+       straight edge on a pixel boundary. 24 px has its own drawing next to
+       this file. At this size only the Y and the slider survive. -->
+  <rect width="16" height="16" rx="3.6" fill="#2b1c5c"/>
+  <path d="M3.6 3.2 8 8l4.4-4.8" fill="none" stroke="#f7f1e1" stroke-width="2.4"/>
+  <path d="M8 7.4v3.4" fill="none" stroke="#f7f1e1" stroke-width="2.4"/>
+  <rect x="5.6" y="10.4" width="4.8" height="2.4" rx="0.9" fill="#4fe3b0"/>
+</svg>

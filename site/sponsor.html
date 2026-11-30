@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Sponsor YourZip</title>
+<meta name="description" content="YourZip is free and open source. Sponsorship pays for its maintenance, macOS signing, new formats and a security review. Options for individuals and companies.">
+<link rel="canonical" href="https://yourzip.dev/sponsor.html">
+<meta property="og:url" content="https://yourzip.dev/sponsor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YourZip">
+<meta property="og:title" content="Sponsor YourZip">
+<meta property="og:description" content="Sponsorship keeps YourZip free and open source. Options for individuals and companies.">
+<meta property="og:image" content="https://yourzip.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YourZip: extract huge archives without double the disk space.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"YourZip","item":"https://yourzip.dev/"},{"@type":"ListItem","position":2,"name":"Sponsor YourZip","item":"https://yourzip.dev/sponsor.html"}]}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div class="page">
+<aside class="side">
+<a class="brand" href="./"><img src="favicon.svg" alt="" width="48" height="48"><span>YourZip</span></a>
+<nav aria-label="On this page">
+<ul>
+<li><a href="./">Home</a></li>
+<li><a href="#numbers">YourZip in numbers</a></li>
+<li><a href="#funds">What it pays for</a></li>
+<li><a href="#individuals">For individuals</a></li>
+<li><a href="#companies">For companies</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</aside>
+<div class="content">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="./">YourZip</a></li>
+<li aria-current="page">Sponsor</li>
+</ol>
+</nav>
+<header class="top">
+<div>
+<h1>Sponsor YourZip</h1>
+<p class="lead">YourZip is free and open source, and it stays that way. Sponsorship pays for the time to maintain it and for the parts that cost money.</p>
+</div>
+</header>
+<main>
+
+<p>YourZip extracts ZIP, 7z, RAR and tar archives in place: it frees the archive's space as the files come out, so a 100 GB archive needs room for about 100 GB of files, not 200 GB. It checks that the extraction fits before it changes anything, and resumes after a crash. It is built by Latief Ahmad, with contributions from the community.</p>
+
+<h2 id="numbers">YourZip in numbers</h2>
+<table class="stack">
+<caption>Updated every hour from GitHub, last on <!--stat:date-->29 November 2026<!--/stat-->.</caption>
+<thead>
+<tr><th scope="col">Measure</th><th scope="col">Value</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">GitHub stars</th><td data-label="Value"><!--stat:stars-->0<!--/stat--></td></tr>
+<tr><th scope="row">Release downloads</th><td data-label="Value"><!--stat:downloads-->0<!--/stat--> (Windows <!--stat:downloads-windows-->0<!--/stat-->, Linux <!--stat:downloads-linux-->0<!--/stat-->, macOS <!--stat:downloads-macos-->0<!--/stat-->), not counting checksum files</td></tr>
+<tr><th scope="row">Contributors</th><td data-label="Value"><!--stat:contributors-->0<!--/stat--></td></tr>
+<tr><th scope="row">Archive formats</th><td data-label="Value">ZIP, 7z, RAR 5 and 4, tar, tar.gz, tar.bz2, tar.xz, tar.zst, split archives including native split ZIP</td></tr>
+<tr><th scope="row">License</th><td data-label="Value">MIT OR Apache-2.0</td></tr>
+</tbody>
+</table>
+<p class="note">The numbers come from the GitHub API and are written into this page when it is published, so your browser doesn't contact GitHub. YourZip has no telemetry, so there is no count of active users.</p>
+
+<h2 id="funds">What sponsorship pays for</h2>
+<ul>
+<li><strong>Maintenance time.</strong> Reviewing contributors' pull requests, fixing bugs and making releases. Every change that touches how the archive is freed gets crash tests on Linux, macOS and Windows.</li>
+<li><strong>macOS signing.</strong> The Apple Developer Program costs 99 USD a year. With it, the macOS app is signed and notarized and opens without a warning. Windows signing is planned through the <a href="code-signing.html">SignPath Foundation</a>, which has not approved the application yet.</li>
+<li><strong>More formats.</strong> <code>.tar.bz2</code>, <code>.tar.zst</code> and native split ZIP (<code>.z01</code>) now extract in place; single-frame <code>.tar.zst</code> in place is next.</li>
+<li><strong>A security review.</strong> YourZip deletes archive bytes as it goes, so the code that decides what is safe to free deserves an independent review.</li>
+</ul>
+
+<h2 id="individuals">For individuals</h2>
+<ul>
+<li><a href="https://github.com/sponsors/latiefahmad">GitHub Sponsors</a>, monthly or once.</li>
+<li><a href="https://buymeacoffee.com/latiefahmad">Buy Me a Coffee</a>, once.</li>
+</ul>
+<p>Starring the <a href="https://github.com/latiefahmad/yourzip">repository</a>, reporting bugs and telling people about YourZip help too.</p>
+
+<h2 id="companies">For companies</h2>
+<p>YourZip's engine is a Rust library, <a href="https://crates.io/crates/yourzip-core"><code>yourzip-core</code></a>, so in-place extraction can go into a game launcher, mod manager, installer, updater, NAS app or data pipeline: anywhere people unpack large archives on disks that are nearly full.</p>
+<ul>
+<li><strong>Sponsorship.</strong> Through <a href="https://github.com/sponsors/latiefahmad">GitHub Sponsors</a>. Company sponsors get their logo in the README and on this page.</li>
+<li><strong>Feature sponsorship.</strong> Fund a specific format or platform feature, with an agreed scope and date. It ships in the open-source project for everyone.</li>
+<li><strong>Integration support.</strong> Help embedding <code>yourzip-core</code> in your product, and support with agreed response times.</li>
+</ul>
+<p>Sponsors don't get private builds or a vote on safety checks: YourZip refuses whatever could lose data, for everyone.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Email <a href="mailto:sponsor@yourzip.dev">sponsor@yourzip.dev</a> for company sponsorship, feature sponsorship or integration support.</p>
+</main>
+
+<footer>
+<p>YourZip is licensed under <a href="https://github.com/latiefahmad/yourzip/blob/main/LICENSE-MIT">MIT</a> OR <a href="https://github.com/latiefahmad/yourzip/blob/main/LICENSE-APACHE">Apache-2.0</a>.</p>
+<p>Made by Latief Ahmad (<a href="https://x.com/0xlatiefahmad">@0xlatiefahmad</a>).</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+
+PackageIdentifier: LatiefAhmad.YourZip
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: latiefahmad
+PublisherUrl: https://github.com/latiefahmad
+PublisherSupportUrl: https://github.com/latiefahmad/yourzip/issues
+Author: Latief Ahmad
+PackageName: YourZip
+PackageUrl: https://yourzip.dev
+License: MIT OR Apache-2.0, with UnRAR (freeware) for RAR support
+LicenseUrl: https://github.com/latiefahmad/yourzip#license
+Copyright: Copyright (c) 2026 Yash Bavadiya and Latief Ahmad
+ShortDescription: Extract huge archives in place, without needing room for both the archive and its contents.
+Description: |-
+  YourZip extracts an archive from the end and cuts each finished part off the archive file as it goes, so it needs free space only for the files inside, not for the files and the archive together.
+  It checks that the extraction fits before changing anything, keeps a margin of free space the whole way through, and resumes where it stopped after a crash or Ctrl+C.
+  It reads ZIP, 7z, tar, .tar.gz and split archives. The package installs the YourZip desktop app with an "Extract here" entry in the right-click menu, and the yourzip command, also available as yz.
+Moniker: yourzip
+Tags:
+- 7z
+- archive
+- disk-space
+- extract
+- extractor
+- tar
+- unzip
+- zip
+ReleaseNotesUrl: https://github.com/latiefahmad/yourzip/releases/tag/yourzip-v.1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0

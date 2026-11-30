@@ -1,0 +1,485 @@
+<h1 align="center">YourZip</h1>
+
+<p align="center">
+  Extract huge archives in place. The archive gives its space back as the files<br>
+  come out, so you only need free space for the output, not for the output <em>and</em> the archive.
+</p>
+
+<h4 align="center">
+  <a href="https://yourzip.dev">yourzip.dev</a> |
+  <a href="#installation">Installation</a> |
+  <a href="#usage">Usage</a> |
+  <a href="#is-yourzip-safe">Safety</a> |
+  <a href="docs/how-it-works.md">How it works</a> |
+  <a href="CONTRIBUTING.md">Contributing</a>
+</h4>
+
+<p align="center">
+  <a href="https://github.com/latiefahmad/yourzip/actions/workflows/ci.yml"><img src="https://github.com/latiefahmad/yourzip/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/latiefahmad/yourzip"><img src="https://api.scorecard.dev/projects/github.com/latiefahmad/yourzip/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="MIT or Apache-2.0 licensed" /></a>
+  <img src="https://img.shields.io/badge/platform-linux%20%7C%20windows%20%7C%20macos-blue.svg" alt="Linux, Windows and macOS" />
+</p>
+
+<p align="center">
+  <img src="docs/media/yourzip.gif" width="720" alt="YourZip extracts the last part of the archive, then cuts it off the archive file, so the disk never holds the archive and all the files at once" />
+</p>
+
+YourZip is a free, open-source archive extractor for Windows, macOS and Linux, with a desktop app and a command line tool. It extracts ZIP, 7z, RAR, tar and split archives in place, for when there is not enough disk space to extract an archive next to itself, such as a large game download on a nearly full disk. Download it from [yourzip.dev](https://yourzip.dev).
+
+A 180 GB game download that unpacks to 200 GB needs 380 GB of disk with WinRAR, 7-Zip or `unzip`, because the archive and everything extracted from it have to exist at the same time. YourZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
+
+It checks that the extraction will fit before it changes anything, keeps a safety margin of free space the whole way through, and can be stopped or crash at any moment and pick up where it left off. It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR volume sets and split archives.
+
+### Get it
+
+> [!IMPORTANT]
+> YourZip is only distributed from this repository's [releases](https://github.com/latiefahmad/yourzip/releases) and its site, [yourzip.dev](https://yourzip.dev). Other sites using the name are not affiliated with this project.
+
+No coding needed. **[Download for Windows](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x64-setup.exe)** (Windows 10 and 11), or for [macOS (Apple Silicon)](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-aarch64.dmg), [macOS (Intel)](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x86_64.dmg) and [Linux](#installation).
+
+1. Run the installer. Windows may show "Windows protected your PC" because YourZip is not code-signed yet: choose **More info**, then **Run anyway**.
+2. Right-click the archive, choose **YourZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. To pick the destination folder first, choose **Extract files…** instead.
+3. Or open YourZip from the Start menu, open the archive, and choose **Extract**.
+
+YourZip shows whether the files will fit before it changes anything. The archive is used up as the files come out, so when it finishes, only the extracted files are left.
+
+**Extract here** puts an archive with one folder or one file at its top next to the archive. An archive with several files or folders at its top goes into a new folder named after it, so its files never mix with what is already there. The progress window closes when the extraction completes; to keep it open, clear **Close the progress window when extraction completes** in the app's [settings](#settings).
+
+To take only some files or folders out, select them in the app's contents list (Ctrl+click or Cmd+click adds a row, Shift+click a range, Space the row under the cursor), then choose **Extract selected…** and the destination folder. Only those are extracted, and the archive is always kept.
+
+To keep the archive when there is room for both, choose **Extract here (keep archive)** in the right-click menu. To always keep archives, as other extractors do, clear **Remove the archive during extraction** in the app's [settings](#settings); every right-click entry then keeps the archive too. That is a normal extraction: the archive is not changed, and space is required for all extracted files.
+
+### Settings
+
+Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
+
+The app is in English, Spanish, Hindi, Simplified Chinese and Turkish. It follows the system language until another is chosen under **Language**.
+
+| Section | Setting | Default |
+|---|---|---|
+| General | **Language**: the system's, or English, Spanish, Hindi, Simplified Chinese or Turkish | The system language |
+| General | **Appearance**: System, Light or Dark | System |
+| General | **After extracting**: do nothing, or open the destination folder | Do nothing |
+| General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
+| Extraction | **Remove the archive during extraction** | On |
+| Extraction | **Verify archive before extracting** | Off |
+| Extraction | **Reserved space**: free space left untouched on the destination drive, in GB | 2 GB |
+| Extraction | **Default destination**: next to the archive, or always inside a chosen folder, each archive in a folder named after it. **Extract here** in the right-click menu still extracts next to the archive. A chosen folder that no longer exists, or is on a drive that is not connected, is not used: the archive is extracted next to itself | Next to the archive |
+| Extraction | **When a file already exists**: ask, replace (as `--replace`), or skip (as `--skip-existing`) | Ask |
+| Integration | **Show in the Explorer context menu** on Windows, **Show in the file manager's context menu** on Linux: the right-click menu entries | As installed |
+| Advanced | The settings file's location, and **Reset all settings** | |
+
+The settings file is `%APPDATA%\YourZip\settings.json` on Windows, `~/Library/Application Support/YourZip/settings.json` on macOS and `~/.config/yourzip/settings.json` on Linux. A missing or damaged file, or a value the app does not recognize, means the default for that setting.
+
+## When there is not enough disk space to extract
+
+The same 200 MB of game data (21 files), packed by the real tools, extracted on a 220 MiB disk with about 50 MB free:
+
+| Archive | `unzip` / 7-Zip | YourZip |
+|---|---|---|
+| ZIP, 180 MB | `unzip` ran out of space at file 6 of 21 | Finished, every file byte-identical |
+| 7z from 7-Zip 25.01, `-ms=20m` (10 solid blocks) | Needs 380 MB | Finished in 0.64 s, every file byte-identical |
+| 7z split into 5 volumes of 40 MB | Needs 380 MB | Finished; volumes deleted one at a time, peak 210 MB used |
+| tar from GNU tar, 200 MB | Needs 400 MB | Finished in 0.12 s, every file byte-identical |
+| 7z from 7-Zip with default settings (1 solid block) | Needs 380 MB | Refused before touching anything: one solid block can't be freed until all of it is out, so it needs 200 MB free |
+
+| | Result |
+|---|---|
+| ZIP extraction speed, same data | 0.25 to 0.35 s, against 1.48 to 1.50 s for `unzip` 6.00, including an fsync `unzip` skips |
+| Crash safety | Killed at both unsafe moments of a batch at many points of each format's run; every resume finished with identical output |
+| Works on | Any filesystem that can shrink a file: ext4, btrfs, XFS, NTFS, APFS, and also exFAT and FAT32 USB drives |
+
+Measured on Fedora 43, Intel Core i7-14700HX, SK Hynix NVMe SSD, warm page cache; the disk-space runs used a 220 MiB tmpfs to stand in for a full laptop disk, the speed runs ext4. Speed comes from decompressing files in parallel, so an archive holding one giant file extracts at the speed of a single core.
+
+The extra space YourZip needs beyond the output is about the size of the largest single unit it can free at once: one file for ZIP and tar, one solid block for 7z. On filesystems that can punch holes (ext4, XFS, btrfs, tmpfs; NTFS and APFS not yet verified), a large file stored or deflated in a ZIP, or in a tar, frees its archive bytes every 256 MiB while it is extracted: a ZIP holding one 600 MiB stored file extracted on a 950 MiB tmpfs with 367 MB free, where it needed 629 MB before. `yourzip check` computes the exact figure for any archive.
+
+## Installation
+
+### Desktop app
+
+Download from the [latest release](https://github.com/latiefahmad/yourzip/releases/latest):
+
+| System | File |
+|---|---|
+| Windows 10 and 11 (x64) | [`YourZip-x64-setup.exe`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x64-setup.exe): installs per user, no admin rights, adds the right-click menu |
+| Windows 10 and 11 (x64), MSI | [`YourZip-x64.msi`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x64.msi): the same app and install as the setup, as a Windows Installer package for deployment tools and `msiexec /i YourZip-x64.msi /qn`. Install one or the other |
+| Windows 10 and 11 (x64), portable | [`YourZip-x64-portable.zip`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x64-portable.zip): the same app and command line tool with nothing to install. Unzip it anywhere and run `yourzip-gui.exe`; Settings > Integration, "Show in the Explorer context menu" adds the right-click entries for that location |
+| macOS, Apple Silicon | [`YourZip-aarch64.dmg`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-aarch64.dmg) |
+| macOS, Intel | [`YourZip-x86_64.dmg`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x86_64.dmg) |
+| Debian, Ubuntu | [`yourzip_amd64.deb`](https://github.com/latiefahmad/yourzip/releases/latest/download/yourzip_amd64.deb) |
+| Fedora, openSUSE | [`yourzip-x86_64.rpm`](https://github.com/latiefahmad/yourzip/releases/latest/download/yourzip-x86_64.rpm) |
+| Any Linux | [`YourZip-x86_64.AppImage`](https://github.com/latiefahmad/yourzip/releases/latest/download/YourZip-x86_64.AppImage) |
+
+The installers also put the `yourzip` command (and its short name `yz`) on your `PATH`. The Windows installers and the macOS apps are not code-signed yet: on Windows choose **More info**, then **Run anyway**; on macOS 15 and later, open the app once, then allow it under System Settings, Privacy & Security.
+
+### Command line only
+
+Linux and macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/latiefahmad/yourzip/main/install.sh | sh
+```
+
+Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/latiefahmad/yourzip/main/install.ps1 | iex
+```
+
+Both download the build for your machine from the latest release, check it against its published SHA-256 checksum, and install `yourzip` and `yz` for your user only, with the man page and shell completions. No root or administrator rights.
+
+Every release file carries signed build provenance. To check that a download really was built from this repository by its release workflow, wherever you got it:
+
+```sh
+gh attestation verify YourZip-x64-setup.exe --repo latiefahmad/yourzip
+```
+
+### Package managers
+
+The manifests for Homebrew, Scoop, Chocolatey, winget and the AUR are kept in [`packaging/`](packaging/README.md), but none of them is published yet. Until a channel is listed as live here, a package under one of these names does not come from this project. For now, use the setup, the AppImage or the install script.
+
+### With Cargo
+
+Once the crates are on crates.io, `cargo install yourzip` builds the command line tool from source. The engine is a library too: `yourzip-core`. It reads every format but RAR; `cargo install yourzip --features rar` adds RAR support, which compiles UnRAR's C++ source under its own [license](#license) and needs a C++ compiler.
+
+With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall yourzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
+
+### From source
+
+With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
+
+```sh
+git clone https://github.com/latiefahmad/yourzip.git
+cd yourzip
+cargo build --release
+```
+
+The binaries are `target/release/yourzip` and `target/release/yourzip-gui` (`.exe` on Windows). Building the desktop app on Linux needs the fontconfig headers (`libfontconfig1-dev` or `fontconfig-devel`). `cargo build --release --features rar` adds RAR support, as in the release builds; it needs a C++ compiler.
+
+### Shell completions and man page
+
+```sh
+yourzip completions bash > ~/.local/share/bash-completion/completions/yourzip
+yourzip completions zsh > "${fpath[1]}/_yourzip"
+yourzip completions fish > ~/.config/fish/completions/yourzip.fish
+yourzip completions powershell >> $PROFILE
+
+yourzip man > ~/.local/share/man/man1/yourzip.1    # then: man yourzip
+```
+
+## Usage
+
+### See whether it fits
+
+```sh
+yourzip check game.zip
+```
+
+```
+game.zip  180.2 MB zip, 200.0 MB uncompressed in 22 entries
+  available                    50.5 MB
+  standard extraction needs    200.0 MB
+  required                     29.9 MB (+5.0 MB reserved)
+  available after              30.6 MB
+```
+
+`check` reads the archive's index and the disk's free space and changes nothing. "Standard extraction needs" is what extracting while keeping the archive requires; when that fits too, `check` says so. `yourzip check game.zip --keep-archive` shows the plan for keeping it.
+
+### Extract
+
+```sh
+yourzip extract game.zip                 # into ./game/
+yourzip extract game.zip -o D:\Games\Foo # somewhere else
+yourzip x game.7z.001                    # split archive; any part's name works
+yourzip x game.z01                       # split ZIP (game.z01, ..., game.zip); any part works
+```
+
+YourZip prints the same space plan, asks for confirmation, then extracts. When the extraction is complete, the archive has been removed and the files are in the output folder. For a split archive, each volume is deleted as soon as everything in it is extracted.
+
+| Option | Effect |
+|---|---|
+| `-o, --output <dir>` | Output folder. Defaults to a folder named after the archive, next to it. It may hold other files, but none where the archive's files go, unless `--replace` is given. |
+| `--keep-archive` | Keep the archive: a normal extraction that removes nothing. Space is required for all extracted files. No confirmation is asked. |
+| `--only <path>` | Extract only this entry, or everything in this folder, and keep the archive. Repeat it for several. See [Extract some entries](#extract-some-entries). |
+| `--replace` | Replace files that already exist in the output folder. See [Extract over existing files](#extract-over-existing-files). |
+| `--skip-existing` | Keep files that already exist in the output folder instead of the archive's copies. |
+| `--keep-free <size>` | Free space YourZip never uses, such as `500MB` or `10GB`. Default `2GB`, so the disk never fills to zero. |
+| `--verify-first` | Read the whole archive and check every file's checksum before deleting anything. Takes extra time, recommended for downloads you can't easily get again. |
+| `-y, --yes` | Skip the confirmation prompt. Required when not run from a terminal, unless `--keep-archive` is given. |
+| `--nested` | After extracting, also extract the archives among the files it wrote, one level deep. See [Archives inside an archive](#archives-inside-an-archive). |
+| `-q, --quiet` | Print only errors and prompts. |
+
+### Keep the archive
+
+```sh
+yourzip extract game.zip --keep-archive
+```
+
+When the disk has room for the archive and all its files, `--keep-archive` extracts like any other tool and leaves the archive byte for byte as it was, for when it is needed again. The space check, path and collision checks, checksums and password handling are the same as for an extraction in place. If keeping the archive does not fit, YourZip says so, by how much, and what extracting in place would require instead.
+
+An interrupted run resumes like any other, and goes on keeping the archive even when resumed without `--keep-archive`. An extraction that started in place cannot switch to keeping the archive, since part of it is already removed. `yourzip restore` on an archive being kept only discards the progress: the archive was never changed.
+
+### Extract some entries
+
+```sh
+yourzip list game.zip
+yourzip extract game.zip --only docs --only bin/tool.exe
+```
+
+`--only` takes a path as `list` shows it: a file, or a folder with everything inside it. Only those entries are extracted, with the folders above them; nothing else is written. `--only` implies `--keep-archive`, since the entries left out stay in the archive, so the archive is left byte for byte as it was and the space check counts only the selected files. A path that is not in the archive is refused before anything is written.
+
+A hard link brings its target along, since the link is made from the extracted target. A symbolic link is extracted as it is, even when what it points to is left out. An interrupted run resumes with the same entries, with or without `--only`; resuming with entries that are not part of the selection is refused. It takes one archive at a time.
+
+### Extract over existing files
+
+```sh
+yourzip extract patch.zip -o "D:\Games\Foo" --replace
+```
+
+YourZip does not overwrite files. When a file the archive contains already exists in the output folder, extraction is refused before anything is changed, unless `--replace` or `--skip-existing` is given, as for a game patch or a mod extracted over an installed game. In the desktop app, YourZip asks about each file instead: **Replace**, **Skip**, which keeps the existing file, or **Keep both**, which adds the archive's copy beside it as `name (2).ext`, with an option to do the same for the rest.
+
+When the archive is removed during extraction, a skipped file's copy in the archive is not kept: it is extracted, then discarded, and the existing file stays.
+
+With `--replace`, before anything is extracted, every existing file or link at the path of a file in the archive is moved into a `.yourzip-replaced` folder inside the output folder, keeping its relative path. The move is a rename on the same disk, so it needs no extra space and no data is copied; a link is moved, never followed. The replaced files are deleted when the extraction completes, and the ones to keep are moved back. The space plan is unchanged: the replaced files keep their space until the end.
+
+- An interrupted run resumes as usual, with or without `--replace`: the progress file records that files were moved aside.
+- `yourzip restore` moves the replaced files back to where they were. An extraction in place is the exception: a file already extracted there is no longer in the archive, so the file it replaced stays in `.yourzip-replaced`, and restore says how many did. With `--keep-archive`, every replaced file goes back.
+- A folder is never replaced: a folder where the archive has a file, or a file where it needs a folder, is refused as before. So is a link on the way to any path, and an archive that contains `.yourzip-replaced` itself.
+
+### Several archives
+
+```sh
+yourzip extract a.zip b.7z c.tar.gz
+```
+
+The archives are extracted one after another, each into its own folder, or all into the folder given with `-o`. The space for each one is checked just before it starts, so the space one archive frees is available to the next. The first archive that does not complete stops the run, and YourZip lists which archives were extracted, which one stopped and whether its progress is saved, and which were not started; the exit status is that archive's. `check`, `test` and `list` also take several archives, go through all of them, and exit with the status of the first one that did not succeed. Naming every volume of a split archive, as a shell pattern like `game.7z.*` does, counts as that archive once.
+
+### Archives inside an archive
+
+```sh
+yourzip extract bundle.zip --nested
+```
+
+With `--nested`, once the archives given are extracted, YourZip looks among the files they wrote for archives and extracts those too, each into its own folder next to it. A file counts as an archive only when its name has an archive extension and its contents start with that format's signature, so a `.jar` or a `.docx` is left alone. It goes one level deep: archives inside those are not looked for. A split set counts once, by its first volume. Only files the run wrote are considered, never files that were already in the output folder.
+
+YourZip lists the archives it found and asks once before extracting them, since each one is removed during its extraction; `--yes` skips the question. With `--keep-archive`, they are kept too and nothing is asked. As with several archives, the first one that does not complete stops the run. The desktop app does not have this option.
+
+### Stop and resume
+
+Press `Ctrl+C` and YourZip finishes the files it is writing, saves its progress and exits. A second `Ctrl+C` quits immediately, which is also safe. To continue, run the same command again:
+
+```sh
+yourzip extract game.zip
+```
+
+The same applies after a crash, a power cut, or running out of space because something else filled the disk. Progress lives in small files next to the archive: `game.zip.yourzip` and `game.zip.yourzip-tail`, and `game.zip.yourzip-folders` when the archive's folders have permissions or times to set. **Do not delete them while an extraction is unfinished**: they hold the archive's index, which is no longer inside the archive itself.
+
+Anyone who supplies an archive could also supply progress files next to it, so YourZip follows them only to the archive's own files, and only for an extraction started on this computer. Every extraction notes its output folder in your user profile, outside the archive's folder, so a resume on the same computer needs no options, and progress files without that note are refused. That includes an extraction started on another computer: delete its progress files if you did not start it, or finish it with the release or computer that started it. An archive that holds files named like progress files is refused.
+
+### Stop for good
+
+To give up on an unfinished extraction instead, restore the archive:
+
+```sh
+yourzip restore game.zip
+```
+
+What is left of the archive becomes a normal archive again, holding exactly the entries not yet extracted, which 7-Zip, WinRAR, `unzip` or `tar` open as usual. The files already extracted stay in the output folder. Restore only appends a new index, so it needs only the free space that index takes, and if it is interrupted, running it again finishes it.
+
+### List and test
+
+```sh
+yourzip list game.7z    # what's inside, with sizes
+yourzip test game.7z    # read every file and verify its checksum, writing nothing
+```
+
+Plain tar has no checksums for file contents, so `test` on a tar only proves every file can be read in full.
+
+### Machine-readable output (JSON)
+
+The `list` and `check` commands support `--json` for scripts and other tools:
+
+```sh
+yourzip list game.zip --json
+yourzip check game.zip --json
+```
+
+Both commands emit one JSON document on stdout, using the same top-level envelope. The following is an example of a successful `list --json` result. A `check --json` result uses `space_plan` instead of `entries`:
+
+```json
+{
+  "version": 1,
+  "archives": [
+    {
+      "archive_path": "game.zip",
+      "state": "fresh",
+      "format": "zip",
+      "archive_size_bytes": 123456,
+      "entry_count": 1,
+      "remaining_uncompressed_size_bytes": 4096,
+      "entries": [
+        {
+          "path": "readme.txt",
+          "kind": "file",
+          "size_bytes": 4096,
+          "mode": null,
+          "modified_at": null,
+          "encrypted": false,
+          "hard_link_target": null
+        }
+      ],
+      "error": null
+    }
+  ]
+}
+```
+
+`version` identifies the JSON schema. `archives` contains one result for each distinct archive, in input order. A split archive appears once, with `archive_path` naming its first volume.
+
+The archive metadata fields are:
+
+| Field | Meaning |
+|---|---|
+| `archive_path` | Archive path, or the first volume of a split archive |
+| `state` | `fresh` or `resuming`; `null` when the archive could not be opened |
+| `format` | Archive format, or `null` when unavailable |
+| `archive_size_bytes` | Original archive size in bytes; `null` when resuming or unavailable |
+| `entry_count` | Number of entries still to extract |
+| `remaining_uncompressed_size_bytes` | Uncompressed size still to extract, in bytes |
+
+The `format` field can be `zip`, `split-zip`, `7z`, `tar`, `tar.gz`, `tar.bz2`, `tar.xz`, `tar.zst`, or `rar` when RAR support is enabled.
+
+Fields that are unavailable are present as `null`, rather than omitted. For a resumed archive, `entry_count` and `remaining_uncompressed_size_bytes` describe only the entries and data still to extract. The original archive size is not reported because parts may already have been removed.
+
+`list --json` adds an `entries` array. Each entry has:
+
+| Field | Meaning |
+|---|---|
+| `path` | Safe archive member path, using `/` separators |
+| `kind` | `file`, `directory`, `symlink` or `hard_link` |
+| `size_bytes` | The size recorded by YourZip's archive model, in bytes |
+| `mode` | The mode as the archive stores it, as an integer, or `null` when unavailable. ZIP usually includes the file-type bits (`33188` for a plain file); tar usually stores only the permission bits (`420`) |
+| `modified_at` | Modification time in RFC 3339 UTC, or `null` |
+| `encrypted` | Whether the entry is encrypted |
+| `hard_link_target` | Target path for a hard link, otherwise `null` |
+
+Paths containing invalid UTF-8 are represented using U+FFFD, the Unicode replacement character, matching the paths YourZip extracts.
+
+`size_bytes` reports the archive model's value without estimating or recalculating it. Its meaning can depend on the format and entry type. TAR and RAR directory entries have a size of zero. TAR symbolic links use the byte length of their target path. TAR hard links use the target file's size when it can be found, otherwise zero. ZIP and 7z report the size supplied by their respective archive readers.
+
+`check --json` adds a `space_plan` object:
+
+| Field | Meaning |
+|---|---|
+| `needed_bytes` | Space required by the selected extraction mode |
+| `available_bytes` | Usable available space |
+| `reserved_bytes` | Space reserved by `--keep-free` |
+| `fits_in_place` | Whether extraction fits while removing the archive |
+| `fits_with_archive_kept` | Whether extraction fits while keeping the archive |
+| `in_place_refusal_reason` | Why in-place extraction is unavailable, or `null` |
+
+A fit field is `null` when that extraction mode cannot be selected. For example, a resumed extraction must continue in the mode recorded in its journal, so the alternative mode is `null`. An orphaned archive has no remaining space plan and reports `space_plan: null`.
+
+When in-place extraction is refused, `check --json` exits with code `1`, sets `in_place_refusal_reason`, and leaves the archive result's `error` field as `null`. The archive can still be extracted with `--keep-archive` when that mode is supported.
+
+Each archive result has an `error` field containing an error message or `null`. If one archive in a multi-archive command cannot be read, the other results are still emitted. The command continues through the inputs and exits with the status of the first archive that did not succeed.
+
+JSON output is written only to stdout. Progress messages and errors are written to stderr. Existing exit codes are preserved, including exit code `3` for insufficient disk space.
+
+### Exit status
+
+| Code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | Failure. If extraction had started, progress is saved. |
+| 2 | Invalid command line |
+| 3 | Not enough free space. Nothing was changed. |
+| 4 | The archive is damaged. Nothing was deleted. |
+| 5 | The archive is password protected and no correct password was given. |
+| 130 | Paused with Ctrl+C. Run the same command to continue. |
+
+With several archives, the status is that of the first archive that did not succeed.
+
+## Is YourZip safe
+
+YourZip destroys the archive as it extracts, so it is built around never losing a file that has not safely landed on disk.
+
+- **Nothing changes until the plan fits.** The space check runs before the first byte is touched, and it replays the whole extraction to find the moment that needs the most free space, not just the total.
+- **A file is written, flushed to the physical disk and renamed into place before the part of the archive holding it is cut off.** A crash at any point leaves either the file or its bytes in the archive, never neither.
+- **Damage stops the run where it is.** Every file's CRC-32 is checked as it is extracted. A damaged file is not written, and it stays in the archive along with everything before it.
+- **An `.sfv` file is checked first.** When one named after the archive is next to it, as split downloads often have, every volume is checked against it before anything changes. A damaged or missing volume stops the extraction with nothing modified.
+- **Hostile archives are refused before anything is deleted:** paths that escape the output folder, entries that overlap each other, entries that appear twice, names that differ only in case on a destination not known to keep them apart, and links where other entries need a folder. Setuid and setgid bits are never restored, and symlinks are created only after every regular file is written, so nothing can be written through one. Progress files found next to an archive are checked the same way: they may only name that archive's own volumes and links inside the output folder.
+- **A hard-linked archive is left alone.** Shrinking a file shrinks it under every name it has, so an archive or volume with another hard link is refused in place before anything changes. `--keep-archive` still extracts it.
+- **A kept archive stays as it was.** With `--keep-archive`, the code that shrinks, frees or deletes archive bytes refuses to run for the whole extraction, and its progress file has a format older versions refuse, so none of them can resume it in place.
+- **A replaced file is never deleted early.** With `--replace`, existing files are moved aside, and the moves flushed to disk, before the first file is extracted, and they are deleted only when the extraction completes. The progress file records the move in a format older versions refuse, since they would not put the files back.
+
+What it cannot protect against: if the download itself is damaged, the files before the damaged spot are extracted and the archive is partly gone. Use `--verify-first` when the archive can't be downloaded again and has no `.sfv` file. On btrfs or APFS, space held by a snapshot that includes the archive is not freed until the snapshot is deleted.
+
+### Antivirus warnings
+
+YourZip does not connect to the network. It has no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters the dependency tree ([deny.toml](deny.toml)). It collects nothing and sends nothing.
+
+The release files are not code-signed yet, and some antivirus engines that score files by machine learning or behaviour flag new, unsigned programs. VirusTotal reports for each release file are linked from the [verify page](https://yourzip.dev/verify.html); engines that work that way can flag a clean installer. What sandboxes list is what any installer does: it writes program files, adds the right-click menu and "Open with" entries, and runs Inno Setup's helper process. Code signing is planned.
+
+To check that a download is genuine, compare its SHA-256 with the `.sha256` file next to it, or verify that this repository's release workflow built it:
+
+```sh
+gh attestation verify YourZip-x64-setup.exe --repo latiefahmad/yourzip
+```
+
+[Verify your download](https://yourzip.dev/verify.html) has the commands for every system and the checksum of every release file, each with its VirusTotal report. Or build it yourself: `cargo install yourzip`.
+
+## Supported formats
+
+| Format | Status | Freed in steps of |
+|---|---|---|
+| ZIP, ZIP64, self-extracting `.exe` ZIPs | Supported. Tested: Stored, Deflate, Deflate64, bzip2, LZMA, PPMd, XZ and Zstandard, including archives made by 7-Zip itself, and entries past the 4 GiB mark. | One file |
+| 7z, solid and non-solid | Supported. Tested with archives made by 7-Zip 25.01: LZMA2 (its default), LZMA, BCJ with LZMA2, bzip2, Deflate and PPMd; Zstandard with an archive made by py7zr, since 7-Zip has no Zstandard coder for the 7z format; and LZ4 and Brotli with archives made by 7-Zip ZS 25.01, the 7-Zip build that adds those coders. A coder this build has no decoder for is refused before anything is touched. | One solid block |
+| tar (uncompressed) | Supported, including long names, symlinks and hard links | One file |
+| `.tar.gz`, `.tgz` | Supported, including multi-member gzip (`bgzip`, `pigz -i`) and split `.tar.gz.001` sets. Extracted from the front, freeing the compressed bytes behind the decoder where the filesystem can punch holes; every gzip CRC-32 and length is checked before anything is touched. Tested with archives from GNU tar with gzip, and pigz. Elsewhere (FAT32, exFAT) it still extracts and resumes, but needs room for the archive and every file at once, and `check` says so. | 256 MiB of output |
+| `.tar.bz2`, `.tbz2`, `.tbz` | Supported, including concatenated bzip2 streams and split `.tar.bz2.001` sets. Extracted from the front, freeing bytes at CRC-checked block boundaries where hole punching is available. Every block and combined stream CRC is checked before anything is touched. Damage and a bare bzip2 file without a tar are refused before extraction. On FAT32 and exFAT it needs room for the archive and every file at once. | 256 MiB of output |
+| `.tar.xz` | Supported when the xz stream holds more than one block, which is xz's multithreaded default and what `xz -T4 -6 --block-size=8MiB` writes. Each block is decoded on its own and its CRC-32 or CRC-64 checked; an LZMA2 dictionary is not carried between blocks, so a point needs no window. A one-block archive (`xz -T1`) is refused in place, since nothing can be freed while it decodes, and extracts with `--keep-archive`. Refused before anything is touched: SHA-256 or unknown checks, unknown filters, concatenated xz streams, and dictionaries over 1 GiB. A stream with no checks (`--check=none`) is refused in place, since damage inside it could not be caught before the bytes are freed, and extracts with `--keep-archive`. | 256 MiB of output |
+| `.tar.zst`, `.tzst` | Supported when the zstd stream holds more than one frame, as `pzstd` and concatenated files write. Each frame is independent and decoded on its own, with its XXH64 checksum verified before the frame behind it is freed, so a point needs no window. Skippable frames are skipped, including the one `pzstd` writes before every frame and the seekable format's table. The `zstd` CLI writes one frame even with `-T0`, so most `.tar.zst` files are refused in place and extract with `--keep-archive`. Refused before anything is touched: frames that name a dictionary, and windows over 1 GiB (`--long=31`). A stream whose frames carry no checksum is refused in place, since damage inside it could not be caught before the bytes are freed, and extracts with `--keep-archive`. On FAT32 and exFAT it needs room for the archive and every file at once. | 256 MiB of output |
+| Split archives (`.001`, `.002`, ...) of ZIP or 7z, as 7-Zip makes them | Supported | One file or block; each volume is deleted once emptied |
+| Password-protected ZIP (ZipCrypto and AES) and 7z (AES, including encrypted file lists) | Supported. YourZip asks for the password, or takes `--password` or `YOURZIP_PASSWORD`, and proves it on one file before anything is deleted. It is never saved, so a resumed run asks again. | Same as unencrypted |
+| One huge solid 7z block | Works, but needs free space for the whole block, as the table above shows. Freeing space inside a block is the same planned technique. | |
+| RAR, RAR 5 and RAR 4, single files and volume sets (`.part1.rar`, `.part2.rar`, ... or `.rar`, `.r00`, ...) | Supported in the release builds, decoded by UnRAR (see [License](#license)); builds without the `rar` feature, such as `cargo install yourzip`, refuse RAR before anything is touched. Password-protected files work as for ZIP: a RAR 5 password is proven by its check value, a RAR 4 one by decoding the smallest encrypted file, which for a large file can take a while. Archives with encrypted file names ("Encrypt file names", `rar -hp`) need the password even to be listed, and are freed file by file like any other. A large stored file is freed while it is written, as in tar. Refused before anything is touched: links, dictionaries over 4 GB, and sets with a volume missing or a stray one after the last. `restore` works, except for archives with encrypted file names, since it takes no password; such an extraction can only be completed. Tested with archives made by RAR 6.24 (RAR 5 and RAR 4) and archives written by the test suite; sets made by WinRAR 7.23 were tested on Windows when RAR support was first written. | One file; a volume once every file that reaches into it is out |
+| Solid RAR | Extracted only while the archive is kept (`--keep-archive`): a solid archive decodes front to back in one pass and UnRAR can't save its state, so it can't be freed as it goes or resumed mid-way. In place, it is refused before anything is touched. | |
+| Native split ZIP (`.z01`, `.z02`, ..., `.zip`), as Info-ZIP `zip -s`, WinZip and WinRAR write it | Supported. YourZip reads the index in the last part itself, maps every offset in it to its part, and hands the zip library the same index for the joined parts, so decoding, CRC checks, passwords (ZipCrypto and AES) and freeing space inside a large file work as for any ZIP. Any part's name opens the set, `.zip` included. Refused before anything is touched: a part missing, a stray part after the last, the last part on its own, an empty part, an index that points outside its parts, and a part whose entries disagree with the index, such as one from another copy of the archive. `restore` works; once the `.zip` is gone, it writes a new `.zip` holding only the index. Sets on removable media whose parts all have the same name are not handled. The test suite builds sets itself and, where Info-ZIP is installed, with `zip -s`; sets from WinZip and WinRAR are not tested. | One file; a part once every file that reaches into it is out |
+
+## How it works
+
+ZIP, 7z and tar all store their contents as a sequence of independent pieces: files for ZIP and tar, solid blocks for 7z. ZIP and 7z keep their index at the very end. YourZip saves that index to a side file, then extracts pieces starting from the last one in the archive. After each batch it truncates the archive to where that batch began, which every operating system and filesystem supports; for a split archive, that means deleting whole volumes and shortening one. RAR stores files one after another like tar, so it is freed file by file too, and a volume is deleted once every file reaching into it is out. A `.tar.gz`, `.tar.bz2`, `.tar.xz` or `.tar.zst` is one compressed stream that can only be decoded from the front, so YourZip extracts it front to back and punches holes in the compressed bytes it has used, at resume points it can restart from after a crash. The full design, including the exact order of writes that makes a crash safe, is in [How it works](docs/how-it-works.md).
+
+## How it is built
+
+YourZip is written with the help of AI coding assistants, and [AGENTS.md](AGENTS.md) is the rulebook they work under. It is the strict part of the project: the tool deletes its own input, so a change only lands with proof.
+
+- **More than 130 tests run on Linux, macOS and Windows** for every change, in CI on real machines of each kind.
+- **Crash tests kill the process at every step** where it writes a file, saves its progress or cuts the archive, then resume and compare every extracted file byte for byte.
+- **Freeing space is checked, not assumed.** CI fails if ext4, APFS or NTFS do not really give the space back.
+- **Damaged and hostile archives are part of the suite:** paths that escape the folder, overlapping entries, bad CRCs, truncated downloads, wrong passwords.
+- **Every number in this README was measured** on real hardware, and the conditions are written next to it.
+
+Pull requests and bug reports from people are held to the same rules, and are very welcome.
+
+## Sponsors
+
+YourZip is free and open source, and it stays that way. Sponsorship pays for its maintenance, macOS signing, more formats and an outside security review; [yourzip.dev/sponsor](https://yourzip.dev/sponsor.html) has the details, including options for companies that embed `yourzip-core`.
+
+Sponsor through [GitHub Sponsors](https://github.com/sponsors/latiefahmad) or [Buy Me a Coffee](https://buymeacoffee.com/latiefahmad). Sponsors from 10 USD a month are listed here, and companies from 100 USD a month with their logo.
+
+## License
+
+YourZip is licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
+
+It is derived from [HatchZip](https://github.com/xevrion/hatchzip) by Yash Bavadiya, whose copyright notice the MIT license in this repository keeps. The name, the icon and the website are new.
+
+RAR archives are decoded by the UnRAR source code, which is freeware under its own [license](LICENSE-UNRAR): free to use for extracting RAR archives, but not to build a RAR compatible archiver. It is compiled in only with the `rar` cargo feature, which is off by default, so `cargo install yourzip`, the crates on crates.io and distribution builds are open source throughout and need no C++ compiler. The release builds on the [releases page](https://github.com/latiefahmad/yourzip/releases) have it on, and every release download includes `LICENSE-UNRAR`.
+
+## Contributing
+
+Bug reports, especially from filesystems and operating systems not covered by CI, are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in YourZip by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

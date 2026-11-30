@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>YourZip</title>
+  <!-- Drawn on a 24 px grid: whole pixels for the stems and the pull, so the
+       icon stays sharp in a taskbar and a file manager's list. -->
+  <rect width="24" height="24" rx="5.4" fill="#2b1c5c"/>
+  <path d="M5.4 4.8 12 12l6.6-7.2" fill="none" stroke="#f7f1e1" stroke-width="3.4"/>
+  <path d="M12 11.2V16" fill="none" stroke="#f7f1e1" stroke-width="3.4"/>
+  <rect x="8.4" y="15.4" width="7.2" height="3.4" rx="1.3" fill="#4fe3b0"/>
+  <rect x="10.4" y="18.6" width="3.2" height="3.4" rx="1.6" fill="#4fe3b0"/>
+</svg>
