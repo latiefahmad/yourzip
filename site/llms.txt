@@ -8,7 +8,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
 
 ## Install
 
-- Desktop app downloads: https://yourzip.dev/#download (Windows setup, MSI or portable zip, macOS Apple Silicon and Intel, Linux AppImage, .deb and .rpm)
+- Desktop app downloads: https://latief.id/yourzip (Windows setup, MSI or portable zip, macOS Apple Silicon and Intel, Linux AppImage, .deb and .rpm)
 - Linux and macOS: `curl -fsSL https://raw.githubusercontent.com/latiefahmad/yourzip/main/install.sh | sh` (current user, no root; checks SHA-256)
 - Windows (PowerShell): `irm https://raw.githubusercontent.com/latiefahmad/yourzip/main/install.ps1 | iex`
 - Homebrew, Scoop, Chocolatey, winget and the AUR manifests are in the repository but none is published yet; until a channel is listed as live in the README, a package under one of those names does not come from this project

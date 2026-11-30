@@ -42,6 +42,12 @@
         "description": "One-time support through Buy Me a Coffee."
       },
       {
+        "guid": "saweria",
+        "type": "payment-provider",
+        "address": "https://saweria.co/latiefahmad",
+        "description": "One-time support through Saweria."
+      },
+      {
         "guid": "bank",
         "type": "bank",
         "address": "",
@@ -87,7 +93,7 @@
         "amount": 99,
         "currency": "USD",
         "frequency": "yearly",
-        "channels": ["github-sponsors", "buymeacoffee"]
+        "channels": ["github-sponsors", "buymeacoffee", "saweria"]
       },
       {
         "guid": "any-amount",
@@ -97,7 +103,7 @@
         "amount": 0,
         "currency": "USD",
         "frequency": "one-time",
-        "channels": ["github-sponsors", "buymeacoffee"]
+        "channels": ["github-sponsors", "buymeacoffee", "saweria"]
       }
     ]
   }

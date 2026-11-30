@@ -15,6 +15,7 @@ The YourZip website: static pages, no build step and no scripts. The Content-Sec
 | `style.css` | All styles, light and dark |
 | `404.html` | Page shown for unknown addresses |
 | `favicon.svg` | Browser tab icon |
+| `saweria.png` | Saweria icon next to the support links |
 | `img/og.svg` | Source of `img/og.png`, the 1200x630 card link previews show. Render it with `resvg site/img/og.svg -w 1200 -o site/img/og.png`, or any other SVG renderer |
 | `robots.txt`, `sitemap.xml` | For search engines. `DOMAIN` is a placeholder. |
 | `_headers` | Security and cache headers for Cloudflare Pages and Netlify |
@@ -29,7 +30,7 @@ Then open http://127.0.0.1:8000. The 404 page is not served for unknown paths by
 
 ## Before going live
 
-- The download links point at `releases/latest/download/<file>` and the install commands at `install.sh` and `install.ps1` on `main`. Both work only once the first release and the install scripts exist.
+- The three main download buttons point at `https://latief.id/yourzip`, which must redirect to the latest release. The per-file table points at `releases/latest/download/<file>`, and the install commands at `install.sh` and `install.ps1` on `main`. All of them work only once the first release and the install scripts exist.
 - The site is written for `https://yourzip.dev`. That address appears in `sitemap.xml`, `robots.txt`, `funding.json`, `indexnow.py` and the canonical, `og:url` and `og:image` tags of every page; change them together if the site moves.
 - After any change to `style.css`, bump the `?v=` number where every HTML page links it (`index.html`, `verify.html`, `404.html` and the guides). The CSS is cached for a year.
 
@@ -48,7 +49,7 @@ It POSTs every URL in `sitemap.xml` to `https://api.indexnow.org/indexnow`, with
 `verify.html` lists every file of one release with its SHA-256 and a VirusTotal link. Once the release is published, regenerate the table from its tag and commit the result:
 
 ```sh
-python3 site/update-verify.py yourzip-v.1.0.0
+python3 site/update-verify.py yourzip-v1.0.0
 ```
 
 Then update the version in two places by hand: `softwareVersion` in the structured data of `index.html`, and "Current version" in `llms.txt`. Set `lastmod` in `sitemap.xml` to the date of any page that changed.
