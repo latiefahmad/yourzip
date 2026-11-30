@@ -24,7 +24,7 @@ pkgbase = yourzip-bin
 	options = !debug
 	source_x86_64 = yourzip-bin-1.0.0-x86_64-linux.tar.gz::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip-x86_64-linux.tar.gz
 	source_x86_64 = yourzip-bin-1.0.0-amd64.deb::https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/yourzip_amd64.deb
-	sha256sums_x86_64 = 4bbba16848cebe8197477bf78527eaf8dfdc8cc20dafa09b217c4e161a4cb140
-	sha256sums_x86_64 = 0f8dc8e02b35d35ecadbee0d88b4a8d710a05a721fde77094b37196132b63860
+	sha256sums_x86_64 = 4658752b4105c6bace8da21d74447cf3002ba3e4a56b6d9cbdac0ba18a8310e8
+	sha256sums_x86_64 = 6596e1df4f8a6cd19650a18dfbb5ed203dd941ce5cf90b8ec127aeeb137a4360
 
 pkgname = yourzip-bin

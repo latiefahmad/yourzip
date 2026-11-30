@@ -23,12 +23,10 @@ The AUR, winget, Homebrew, Scoop, Chocolatey, Flathub and Snap manifests
 are in this folder too: see [Package managers](#package-managers).
 
 The manifests carry the version and checksums of the last release they were
-written for. For the first YourZip release there is no such release yet, so
-the checksums still in them belong to the project this one was forked from:
-fill in the published ones by hand after `yourzip-v1.0.0` is out, or run
-`packaging/update-manifests.py` once a release the script can read exists.
-The maintainer fields name the GitHub profile rather than an email address
-for the same reason: put your own address in before publishing anywhere.
+written for. `packaging/update-manifests.py` rewrites them from the `.sha256`
+files published with a release. The maintainer fields name the GitHub profile
+rather than an email address: put your own address in before publishing
+anywhere.
 
 The Windows and macOS jobs build the app next to the CLI and package both.
 The Linux packages have a job of their own on Ubuntu 22.04: the app links
@@ -316,15 +314,11 @@ The formula and the cask both put `yourzip` on PATH, so a Mac user
 installs one or the other: the cask when they want the app too.
 
 winget lists only the setup. Its manifests can list an MSI next to it for
-the same architecture and scope, since installers differ by type, but the
-ones in this folder were carried over from before the first release, so
-their checksums still belong to the project this one was forked from. Fill
-in the published ones after `yourzip-v1.0.0` is out, or run
-`update-manifests.py` once a release it can read exists; it only swaps the
-checksums of installers a manifest already lists. `YourZip-x64.msi` ships
-with 1.0.0, so it can be added as a second installer with `InstallerType:
-wix` and an `AppsAndFeaturesEntries` entry carrying the MSI's `UpgradeCode`
-(in `windows/yourzip.wxs`), plus `YourZip-x64.msi` in `ASSETS` in the script.
+the same architecture and scope, since installers differ by type.
+`YourZip-x64.msi` ships with 1.0.0, so it can be added as a second installer
+with `InstallerType: wix` and an `AppsAndFeaturesEntries` entry carrying the
+MSI's `UpgradeCode` (in `windows/yourzip.wxs`), plus `YourZip-x64.msi` in
+`ASSETS` in the script.
 
 ### After each release
 

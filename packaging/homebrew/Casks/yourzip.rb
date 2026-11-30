@@ -5,8 +5,8 @@ cask "yourzip" do
   arch arm: "aarch64", intel: "x86_64"
 
   version "1.0.0"
-  sha256 arm:   "6bed66c4042ed49d307689acf0f538293c539d73774029516e5f9d09792b3606",
-         intel: "5041ef66a573f60d3018f9f2273b25074c251cc0ecd21f40f3c359e91e4ac715"
+  sha256 arm:   "b654b64da202d061a807e9ae7588f12486f36c51b5dbe524a8de020dd93cb12f",
+         intel: "d7dcf526a2860967f3b321b413e7d6ae2f87b34df2623deea4adf786396205ad"
 
   url "https://github.com/latiefahmad/yourzip/releases/download/yourzip-v#{version}/YourZip-#{arch}.dmg"
   name "YourZip"

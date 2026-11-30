@@ -86,7 +86,7 @@ modules:
         # not match.
         x-checker-data:
           type: git
-          tag-pattern: ^yourzip-v\.([\d.]+)$
+          tag-pattern: ^yourzip-v([\d.]+)$
       - cargo-sources.json
       # The Flatpak's own metadata: the shared copy in packaging/linux
       # describes the release builds, which read RAR archives.

@@ -37,7 +37,7 @@ InstallationMetadata:
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/latiefahmad/yourzip/releases/download/yourzip-v1.0.0/YourZip-x64-setup.exe
-  InstallerSha256: 8D7DBB385CE9B5D5EC1BB87C33B60AE5C7C2FF20DCC8FEAFC4298321457C02A9
+  InstallerSha256: C031CB65854CF9F3729F45148B8FA46F42134E86D56991EF40A726AD31B10E61
   ProductCode: io.github.latiefahmad.yourzip_is1
 ManifestType: installer
 ManifestVersion: 1.12.0

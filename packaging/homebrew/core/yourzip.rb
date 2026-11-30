@@ -7,7 +7,7 @@ class Yourzip < Formula
   desc "Extract huge archives in place, needing free space only for the contents"
   homepage "https://yourzip.dev"
   url "https://github.com/latiefahmad/yourzip/archive/refs/tags/yourzip-v1.0.0.tar.gz"
-  sha256 "96b4d022bef02cf026cc8d7b43ab959eec80a54bd90fd6cc3d1ae7bb067462b3"
+  sha256 "94a06f808aabc6b1e3508a78d41586d7922278217ef2193b818a795d8d84dfbd"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/latiefahmad/yourzip.git", branch: "main"
 
