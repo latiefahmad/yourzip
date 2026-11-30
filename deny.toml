@@ -21,10 +21,10 @@ targets = [
 
 [advisories]
 # RustSec. Vulnerabilities, unsound and unmaintained crates fail the check by
-# default; an entry here needs a reason next to it. All four below are
-# "unmaintained" notices, not vulnerabilities, for crates that only the Linux
-# build of the desktop app pulls in, through Slint's windowing layer. They go
-# when Slint moves off them; remove each entry then.
+# default; an entry here needs a reason next to it. Every entry below is an
+# "unmaintained" notice, not a vulnerability, for a crate the desktop app
+# pulls in through Slint. They go when Slint moves off them; remove each
+# entry then.
 ignore = [
     { id = "RUSTSEC-2026-0192", reason = "ttf-parser, unmaintained: reads the system font for the Wayland title bar (winit's sctk-adwaita), never archive data" },
     { id = "RUSTSEC-2026-0370", reason = "zvariant, merged into zbus 6: D-Bus for accessibility on Linux (accesskit_unix, atspi), which is on zbus 5" },

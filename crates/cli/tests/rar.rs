@@ -1046,7 +1046,12 @@ fn a_wrong_or_missing_password_changes_nothing() {
             assert_eq!(
                 out.status.code(),
                 Some(5),
-                "{set} {password:?}: {}",
+                "{set} (password {}): {}",
+                if password.is_some() {
+                    "supplied"
+                } else {
+                    "none"
+                },
                 stderr(&out)
             );
             if password.is_some() {

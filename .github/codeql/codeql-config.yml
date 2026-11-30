@@ -1,0 +1,7 @@
+# Test code uses fixed passwords and IVs on purpose, so CodeQL's
+# hard-coded-cryptographic-value query would report them as production
+# findings. Keep tests out of the analysis; the engine and the front ends are
+# still scanned.
+paths-ignore:
+  - 'crates/*/tests/**'
+  - 'crates/*/src/**/tests.rs'
